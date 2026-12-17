@@ -1,0 +1,233 @@
+document.documentElement.classList.add('has-motion');
+
+const scrollProgress = document.querySelector('[data-scroll-progress]');
+
+if (scrollProgress) {
+  let scrollFrame = null;
+  const updateScrollProgress = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    scrollFrame = null;
+  };
+  const scheduleScrollProgress = () => {
+    if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateScrollProgress);
+  };
+  window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+  window.addEventListener('resize', scheduleScrollProgress);
+  updateScrollProgress();
+}
+
+const menuButton = document.querySelector('[data-menu-button]');
+const menu = document.querySelector('[data-mobile-menu]');
+
+if (menuButton && menu) {
+  const closeMenu = () => {
+    menu.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Åbn menu');
+  };
+
+  menuButton.addEventListener('click', () => {
+    const opening = menu.hidden;
+    menu.hidden = !opening;
+    menuButton.setAttribute('aria-expanded', String(opening));
+    menuButton.setAttribute('aria-label', opening ? 'Luk menu' : 'Åbn menu');
+  });
+
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+}
+
+const showcaseContent = {
+  terrasse: {
+    image: '/images/terasse_ai.png',
+    alt: 'Visuel reference på en træterrasse',
+    eyebrow: 'Uderum & mere plads',
+    title: 'En terrasse, der hører til huset.',
+    copy: 'Materialer, niveauer og overgange bliver tænkt sammen, så uderummet føles naturligt forbundet med hjemmet.',
+    href: '#section-0',
+    link: 'Se terrasse & tilbygning',
+    details: [
+      { x: 55, y: 66, title: 'Terrassebrædder', text: 'Træsort og overfladebehandling har betydning for både udtryk, holdbarhed og vedligeholdelse.' },
+      { x: 39, y: 84, title: 'Trin og niveauer', text: 'Trin tilpasses højdeforskelle og adgang, så overgangen til haven bliver behagelig at bruge.' },
+      { x: 58, y: 45, title: 'Overgang til huset', text: 'Højde og afstand ved facaden planlægges med omtanke for vandafledning og husets konstruktion.' }
+    ]
+  },
+  gulv: {
+    image: '/images/gulv_ai.png',
+    alt: 'Visuel reference på et trægulv',
+    eyebrow: 'Rammerne om hverdagen',
+    title: 'Et gulv, der samler rummet.',
+    copy: 'Materialer og udførelse tilpasses rummet, så gulvet både er smukt og passer til hverdagen.',
+    href: '/gulv-loft/#section-1',
+    link: 'Se gulvløsninger',
+    details: [
+      { x: 55, y: 76, title: 'Gulvets materiale', text: 'Træ, parket og laminat har forskellige egenskaber. Valget afhænger blandt andet af slid og vedligeholdelse.' },
+      { x: 77, y: 52, title: 'Kanter og fodlister', text: 'En passende afstand til vægge giver gulvet plads til at bevæge sig og kan dækkes af fodlister.' },
+      { x: 35, y: 64, title: 'Læggeretning', text: 'Bræddernes retning påvirker rummets udtryk og planlægges sammen med underlag og lysindfald.' }
+    ]
+  },
+  loft: {
+    image: '/images/loft_ai.png',
+    alt: 'Visuel reference på et loft med synlige bjælker og ovenlys',
+    eyebrow: 'Rammerne om hverdagen',
+    title: 'Et loft med plads til lys.',
+    copy: 'Loftets udtryk og detaljer er med til at skabe et rum, der føles rigtigt at være i.',
+    href: '/gulv-loft/#section-2',
+    link: 'Se loftsløsninger',
+    details: [
+      { x: 32, y: 18, title: 'Synlige bjælker', text: 'Synligt træ kan give loftet karakter. Konstruktion og overflade tilpasses det eksisterende rum.' },
+      { x: 72, y: 31, title: 'Ovenlys', text: 'Ovenlys bringer dagslys ind i rummet. Placering og inddækning skal passe til tagets konstruktion.' },
+      { x: 52, y: 52, title: 'Skrå loftflader', text: 'Beklædning, isolering og afslutninger omkring skråvægge tænkes sammen for et gennemført resultat.' }
+    ]
+  },
+  kokken: {
+    image: '/images/kokken_ai.png',
+    alt: 'Visuel reference på et køkken med køkkenø',
+    eyebrow: 'Hjemmets hjerte',
+    title: 'Skarpe linjer. Rolige overgange.',
+    copy: 'Et velfungerende køkken begynder med præcis montering og valg, der passer til rummets rytme og hverdagens behov.',
+    href: '#section-0',
+    link: 'Se køkken',
+    details: [
+      { x: 57, y: 30, title: 'Skabe og fronter', text: 'Præcis opmåling og justering hjælper skabene med at stå i vater og giver ensartede fuger.' },
+      { x: 57, y: 58, title: 'Bordplade', text: 'Materiale og samlinger vælges efter køkkenets brug, og udskæringer til vask og udstyr tilpasses nøje.' },
+      { x: 32, y: 72, title: 'Køkkenø', text: 'Plads omkring køkkenøen er vigtig for adgang, opbevaring og en god arbejdsgang.' }
+    ]
+  },
+  tag: {
+    image: '/images/tag_ai.png',
+    alt: 'Visuel reference på tag og tagkonstruktion',
+    eyebrow: 'Tryghed over hovedet',
+    title: 'Detaljer, der står imod vejret.',
+    copy: 'Tagets materialer og afslutninger skal fungere som en helhed og passe til husets udtryk.',
+    href: '#section-0',
+    link: 'Se tag & tagrenovering',
+    details: [
+      { x: 24, y: 30, title: 'Undertag', text: 'Undertaget indgår i beskyttelsen mod fugt under tagbelægningen og skal passe til den valgte tagløsning.' },
+      { x: 43, y: 17, title: 'Taglægter', text: 'Lægternes dimensioner og afstand tilpasses tagmaterialet og den konkrete konstruktion.' },
+      { x: 64, y: 52, title: 'Tagkonstruktion', text: 'Spær og samlinger bærer taget og planlægges efter bygningens forhold og gældende krav.' }
+    ]
+  }
+};
+
+const projectTabs = Array.from(document.querySelectorAll('[data-showcase]'));
+const projectPanel = document.querySelector('#project-feature');
+const detailButtons = Array.from(document.querySelectorAll('[data-detail-toggle]'));
+const detailNote = document.querySelector('#detail-note');
+
+function closeDetail() {
+  if (!detailNote) return;
+  detailNote.hidden = true;
+  detailButtons.forEach((button) => button.setAttribute('aria-expanded', 'false'));
+}
+
+function selectShowcase(tab) {
+  const content = showcaseContent[tab.dataset.showcase];
+  if (!content || !projectPanel) return;
+
+  projectTabs.forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle('is-active', selected);
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+
+  const image = projectPanel.querySelector('[data-showcase-image]');
+  if (!image.src.endsWith(content.image)) {
+    image.classList.add('is-changing');
+    const clearTransition = () => image.classList.remove('is-changing');
+    image.addEventListener('load', clearTransition, { once: true });
+    image.addEventListener('error', clearTransition, { once: true });
+    image.src = content.image;
+  }
+  image.alt = content.alt;
+  projectPanel.setAttribute('aria-labelledby', tab.id);
+  closeDetail();
+  detailButtons.forEach((button, index) => {
+    const detail = content.details[index];
+    button.style.setProperty('--pin-x', `${detail.x}%`);
+    button.style.setProperty('--pin-y', `${detail.y}%`);
+    button.setAttribute('aria-label', `Vis detalje om ${detail.title.toLowerCase()}`);
+  });
+}
+
+projectTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectShowcase(tab));
+  tab.addEventListener('keydown', (event) => {
+    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? projectTabs.length - 1
+        : (index + direction + projectTabs.length) % projectTabs.length;
+    projectTabs[nextIndex].focus();
+    selectShowcase(projectTabs[nextIndex]);
+  });
+});
+
+detailButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    closeDetail();
+    if (!opening) return;
+    const selectedTab = projectTabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+    const detail = showcaseContent[selectedTab.dataset.showcase].details[index];
+    detailNote.querySelector('[data-detail-title]').textContent = detail.title;
+    detailNote.querySelector('[data-detail-text]').textContent = detail.text;
+    button.setAttribute('aria-expanded', 'true');
+    detailNote.hidden = false;
+  });
+});
+
+if (detailNote) {
+  detailNote.querySelector('[data-detail-close]').addEventListener('click', closeDetail);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || detailNote.hidden) return;
+    const activeButton = detailButtons.find((button) => button.getAttribute('aria-expanded') === 'true');
+    closeDetail();
+    if (activeButton) activeButton.focus();
+  });
+}
+
+if (projectTabs.length && projectPanel) selectShowcase(projectTabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
+
+const beforeAfter = document.querySelector('[data-before-after]');
+const beforeAfterRange = document.querySelector('[data-before-after-range]');
+
+if (beforeAfter && beforeAfterRange) {
+  const updateComparison = () => {
+    beforeAfter.style.setProperty('--split', `${beforeAfterRange.value}%`);
+  };
+
+  beforeAfterRange.addEventListener('input', updateComparison);
+  updateComparison();
+}
+
+const revealItems = document.querySelectorAll('[data-reveal]');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+

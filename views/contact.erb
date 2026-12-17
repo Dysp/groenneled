@@ -3,23 +3,73 @@
     <div class="wrap py-16 md:py-24">
       <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:text-white">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page">Kontakt</span></nav>
       <p class="eyebrow mb-6 text-[#b8ce9a]">Hvordan kan vi hjælpe?</p>
-      <h1 class="section-title">En god samtale.<br><span class="text-[#b8ce9a]">Det er her, vi starter.</span></h1>
-      <p class="mt-7 max-w-[560px] text-[15px] leading-[1.9] text-white/75">Vi er altid klar til en uforpligtende snak om dit kommende projekt. Ring eller skriv, og fortæl os om dine idéer – store som små.</p>
+      <h1 class="section-title">En god samtale.<br>
+        <span class="text-[#b8ce9a]">Det er her, vi starter.</span></h1>
+      <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Vi er altid klar til en uforpligtende snak om dit kommende projekt. Ring eller skriv, og fortæl os om dine idéer – store som små.</p>
     </div>
   </section>
-  <section class="wrap py-20 md:py-28" aria-labelledby="contact-heading">
+  <section id="kontaktformular" class="wrap py-20 md:py-28" aria-labelledby="form-heading">
+    <div class="contact-layout">
+      <div>
+        <p class="eyebrow mb-5 text-[#81976c]">Skriv til os</p>
+        <h2 id="form-heading" class="section-title">Fortæl os om<br><span class="text-[#82937a]">dit projekt.</span></h2>
+        <p class="mt-6 max-w-[390px] text-[15px] leading-[1.9] text-muted">Fortæl os, hvad du drømmer om, så vender vi tilbage til dig.</p>
+      </div>
+      <div>
+        <% if request.get? && params['sent'] == '1' %>
+          <p class="contact-notice" role="status">Tak for din besked. Vi vender tilbage hurtigst muligt.</p>
+        <% elsif @contact_partial %>
+          <p class="contact-notice" role="status">Din besked er sendt til os på e-mail. Send den ikke igen.</p>
+        <% else %>
+          <% if @contact_error %><p class="contact-notice contact-notice--error" role="alert"><%= h(@contact_error) %></p><% end %>
+          <% if ENV['TURNSTILE_SITE_KEY'].to_s.empty? %>
+            <p class="contact-notice contact-notice--error" role="status">Kontaktformularen er midlertidigt utilgængelig. Kontakt os venligst via telefon eller e-mail.</p>
+          <% else %>
+            <form action="/kontakt-os/" method="post" class="contact-form">
+              <div class="contact-form__row">
+                <div><label for="contact-name">Navn</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required value="<%= h((@values || {})['name']) %>"></div>
+                <div><label for="contact-email"><svg class="contact-icon" aria-hidden="true"><use href="#icon-mail"></use></svg>E-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required value="<%= h((@values || {})['email']) %>"></div>
+              </div>
+              <div><label for="contact-phone"><svg class="contact-icon" aria-hidden="true"><use href="#icon-phone"></use></svg>Telefon <span>(valgfrit)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" value="<%= h((@values || {})['phone']) %>"></div>
+              <div><label for="contact-company">Virksomhedsnavn <span>(valgfrit)</span></label><input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="150" value="<%= h((@values || {})['company']) %>"></div>
+              <div class="contact-form__row">
+                <div><label for="contact-address"><svg class="contact-icon" aria-hidden="true"><use href="#icon-location"></use></svg>Adresse <span>(valgfrit)</span></label><input id="contact-address" name="address" type="text" autocomplete="street-address" maxlength="200" value="<%= h((@values || {})['address']) %>"></div>
+                <div><label for="contact-city">By <span>(valgfrit)</span></label><input id="contact-city" name="city" type="text" autocomplete="address-level2" maxlength="100" value="<%= h((@values || {})['city']) %>"></div>
+              </div>
+              <div><label for="contact-message">Hvad kan vi hjælpe med?</label><textarea id="contact-message" name="message" rows="6" maxlength="5000" required><%= h((@values || {})['message']) %></textarea></div>
+              <div class="contact-trap" aria-hidden="true"><label for="contact-website">Hjemmeside</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="cf-turnstile" data-sitekey="<%= h(ENV['TURNSTILE_SITE_KEY']) %>" data-action="contact"></div>
+              <button class="button button-dark" type="submit">Send besked <span class="arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+  <section class="contact-details wrap py-20 md:py-28" aria-labelledby="contact-heading">
     <p class="eyebrow mb-5 text-[#81976c]">Grønneled Tømrerentreprise ApS</p>
     <h2 id="contact-heading" class="section-title">Ring eller skriv til os.</h2>
-    <div class="mt-12 grid gap-8 md:grid-cols-3">
-      <div class="border-t border-[#cbd0c3] pt-6"><p class="eyebrow mb-5 text-[#81976c]">01 / Telefon</p><a href="tel:+4593938735" class="font-display text-[28px] font-medium tracking-[-.04em] hover:text-[#6f8a5e]">93 93 87 35 ↗</a><p class="mt-4 text-[14px] leading-[1.8] text-muted">Lad os tage en snak om mulighederne.</p></div>
-      <div class="border-t border-[#cbd0c3] pt-6"><p class="eyebrow mb-5 text-[#81976c]">02 / E-mail</p><a href="mailto:info@groenneled.dk" class="break-words font-display text-[24px] font-medium tracking-[-.04em] hover:text-[#6f8a5e]">info@groenneled.dk ↗</a><p class="mt-4 text-[14px] leading-[1.8] text-muted">Skriv gerne lidt om dit projekt og dine ønsker.</p></div>
-      <div class="border-t border-[#cbd0c3] pt-6"><p class="eyebrow mb-5 text-[#81976c]">03 / Adresse</p><address class="not-italic"><a href="https://maps.app.goo.gl/qt9ejw4Qv78Cx7Aa9" class="font-display text-[24px] font-medium tracking-[-.04em] hover:text-[#6f8a5e]">Mellemmarksvej 5<br>2605 Brøndby ↗</a></address><p class="mt-4 text-[14px] leading-[1.8] text-muted">Find vej på Google Maps.</p></div>
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <div class="border-t border-[#cbd0c3] pt-6">
+        <p class="eyebrow mb-5 text-[#81976c]">01 / Telefon</p>
+        <a href="tel:+4593938735" class="contact-detail-link font-display text-[28px] font-medium tracking-[-.04em] hover:text-[#6f8a5e]"><svg class="contact-icon text-[#81976c]" aria-hidden="true"><use href="#icon-phone"></use></svg>93 93 87 35 ↗</a>
+        <p class="mt-4 text-[15px] leading-[1.8] text-muted">Lad os tage en snak om mulighederne.</p>
+      </div>
+      <div class="border-t border-[#cbd0c3] pt-6">
+        <p class="eyebrow mb-5 text-[#81976c]">02 / E-mail</p>
+        <a href="mailto:info@groenneled.dk" class="contact-detail-link break-words font-display text-[24px] font-medium tracking-[-.04em] hover:text-[#6f8a5e]"><svg class="contact-icon text-[#81976c]" aria-hidden="true"><use href="#icon-mail"></use></svg>info@groenneled.dk ↗</a>
+        <p class="mt-4 text-[15px] leading-[1.8] text-muted">Skriv gerne lidt om dit projekt og dine ønsker.</p>
+      </div>
     </div>
   </section>
   <section class="bg-[#dce8c8]">
     <div class="wrap grid gap-8 py-16 md:grid-cols-2 md:items-center md:py-20">
-      <h2 class="font-display text-[32px] font-medium leading-tight tracking-[-.04em]">Fra den første idé<br>til den sidste detalje.</h2>
-      <div><p class="max-w-[470px] text-[14px] leading-[1.9] text-[#52644f]">Er du stadig ved at finde ud af, hvad dit projekt skal rumme? Se, hvad vi kan hjælpe med, og lad dig inspirere.</p><a href="/#ydelser" class="button button-dark mt-6">Se vores ydelser <span class="arrow">↗</span></a></div>
+      <h2 class="font-display text-[32px] font-medium leading-tight tracking-[-.04em]">Fra den første idé<br>
+        til den sidste detalje.</h2>
+      <div>
+        <p class="max-w-[470px] text-[15px] leading-[1.9] text-[#52644f]">Er du stadig ved at finde ud af, hvad dit projekt skal rumme? Se, hvad vi kan hjælpe med, og lad dig inspirere.</p>
+        <a href="/#ydelser" class="button button-dark mt-6">Se vores ydelser <span class="arrow">↗</span></a></div>
     </div>
   </section>
 </main>

@@ -5,9 +5,9 @@ SERVICE_PAGES = {
     eyebrow: "Uderum & mere plads",
     heading: "Mere plads til livet.",
     intro: "En terrasse til de lange sommeraftener eller ekstra kvadratmeter til hverdagen. Vi bygger uderum og tilbygninger med omtanke for dit hjem, dine ønsker og det gode håndværk.",
-    image: "/images/terrasse.png",
-    image_alt: "Træterrasse med plads til ophold",
-    hero_video: "/videos/groenneledplaceholder.mp4",
+    image: "/images/terasse_ai.png",
+    image_alt: "Illustration af en træterrasse med plads til ophold",
+    showcases: [["terrasse", "Terrasse"]],
     sections: [
       {
         title: "Terrasser, der forlænger dit hjem",
@@ -34,9 +34,9 @@ SERVICE_PAGES = {
     eyebrow: "Rammerne om hverdagen",
     heading: "Et nyt rum begynder med rammerne.",
     intro: "Smukke gulve og gennemtænkte lofter giver dit hjem en ny atmosfære. Vi hjælper private og erhverv med rådgivning, materialevalg og udførelse – både ved nybyggeri og renovering.",
-    image: "/images/loft.png",
-    image_alt: "Loftsløsning med indbygget belysning",
-    hero_video: "/videos/groenneledplaceholder.mp4",
+    image: "/images/loft_ai.png",
+    image_alt: "Illustration af et loft med synlige bjælker og ovenlys",
+    showcases: [["gulv", "Gulv"], ["loft", "Loft"]],
     sections: [
       {
         title: "Kvalitet fra rådgivning til færdigt rum",
@@ -44,6 +44,8 @@ SERVICE_PAGES = {
       },
       {
         title: "Nye gulve til bolig og erhverv",
+        image: "/images/gulv_ai.png",
+        image_alt: "Illustration af et lyst trægulv",
         paragraphs: ["Vi lægger blandt andet træ-, laminat- og parketgulve i private hjem, kontorer, butikker og andre erhvervslokaler. Materiale og udførelse tilpasses rummets behov og den daglige belastning."],
         points: [
           ["Komfort og udtryk", "Et nyt gulv kan ændre hele rummets stemning. Vi hjælper med at finde balancen mellem udseende, komfort og funktion."],
@@ -53,6 +55,8 @@ SERVICE_PAGES = {
       },
       {
         title: "Lofter med blik for atmosfære og akustik",
+        image: "/images/loft_ai.png",
+        image_alt: "Illustration af et loft med synlige bjælker og ovenlys",
         paragraphs: ["Loftet har stor betydning for både rummets udtryk og lyd. Vi monterer gipslofter, akustiklofter og specialtilpassede løsninger, der forener æstetik med funktion.", "Du får personlig rådgivning, kvalitet i materialerne og en klar tidsplan. Vi følger opgaven helt til dørs, fra de første overvejelser til den sidste finish."]
       }
     ]
@@ -63,9 +67,9 @@ SERVICE_PAGES = {
     eyebrow: "Hjemmets hjerte",
     heading: "Et køkken til din hverdag.",
     intro: "Køkkenet er mere end et sted at lave mad. Det er her, vi mødes. Vi monterer nye køkkener og giver eksisterende køkkener nyt liv med faglighed, erfaring og sans for detaljen.",
-    image: "/images/kokken.jpg",
-    image_alt: "Tømrerarbejde ved montering af et køkken",
-    hero_video: "/videos/groenneledplaceholder.mp4",
+    image: "/images/kokken_ai.png",
+    image_alt: "Illustration af et køkken med køkkenø",
+    showcases: [["kokken", "Køkken"]],
     sections: [
       {
         title: "Nyt køkken – fra første valg til sidste detalje",
@@ -87,9 +91,9 @@ SERVICE_PAGES = {
     eyebrow: "Tryghed over hovedet",
     heading: "Et godt tag holder hjemmet trygt.",
     intro: "Fra det lille skur til den store boligejendom. Vi bygger nye tage og renoverer eksisterende med fokus på holdbarhed, sikkerhed og løsninger, der passer til det danske vejr.",
-    image: "/images/tag.png",
-    image_alt: "Tagarbejde fra Grønneled",
-    hero_video: "/videos/groenneledplaceholder.mp4",
+    image: "/images/tag_ai.png",
+    image_alt: "Illustration af en tagkonstruktion under opførelse",
+    showcases: [["tag", "Tag"]],
     sections: [
       {
         title: "Nyt tag med omtanke for huset",
@@ -121,9 +125,8 @@ SERVICE_PAGES = {
     eyebrow: "Fra idé til færdigt resultat",
     heading: "Hele projektet. I trygge hænder.",
     intro: "En gennemgribende boligrenovering, nye kontorrammer eller en større ombygning. Vi samler trådene og fører dit byggeprojekt fra de første planer til den afsluttende finish.",
-    image: "/images/renovering.jpg",
-    image_alt: "Grønneled-tømrer arbejder på et renoveringsprojekt",
-    hero_video: "/videos/groenneledplaceholder.mp4",
+    image: "/images/totaltentreprise_ai.png",
+    image_alt: "Illustration af et moderne hus med tilbygning og træterrasse",
     sections: [
       {
         title: "Totalentreprise – én kontakt, samlet ansvar",
@@ -136,6 +139,25 @@ SERVICE_PAGES = {
       {
         title: "Kvalitet, kommunikation og tillid",
         paragraphs: ["Et godt resultat kræver både præcision i håndværket og en åben dialog. Vi holder dig informeret om fremdriften, så du ved, hvad der sker, og hvad næste skridt er.", "Med faguddannede tømrere, erfaring i projektstyring og blik for detaljerne arbejder vi for løsninger, der er funktionelle, gennemførte og holdbare."]
+      }
+    ]
+  },
+  "andet" => {
+    title: "Andet tømrerarbejde",
+    description: "Skure, overdækninger og specialtilpasset tømrerarbejde. Grønneled hjælper med at føre dine idéer ud i livet.",
+    eyebrow: "Dine egne idéer",
+    heading: "Plads til projekter i alle størrelser.",
+    intro: "Et nyt skur, en overdækning eller en løsning tilpasset netop dit hjem. Vi hjælper med tømreropgaver, der tager udgangspunkt i dine idéer og behov.",
+    image: "/images/other_ai.png",
+    image_alt: "Illustration af en overdækket terrasse og et skur i haven",
+    sections: [
+      {
+        title: "Løsninger til dit hjem og din have",
+        paragraphs: ["Måske mangler du plads til opbevaring, læ for vejret eller en løsning, der passer til et særligt hjørne af hjemmet. Vi hjælper med blandt andet skure, overdækninger og specialtilpasset tømrerarbejde.", "Sammen ser vi på mulighederne og finder materialer og et udtryk, der passer til omgivelserne."]
+      },
+      {
+        title: "Fra idé til færdigt håndværk",
+        paragraphs: ["Alle projekter begynder med en samtale om dine ønsker, behov og budget. Vi rådgiver om løsningen og lægger vægt på tydelige aftaler og grundigt håndværk, uanset opgavens størrelse."]
       }
     ]
   }

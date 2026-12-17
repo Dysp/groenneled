@@ -5,47 +5,81 @@
         <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:text-white">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page"><%= @page[:title] %></span></nav>
         <p class="eyebrow mb-6 text-[#b8ce9a]"><%= @page[:eyebrow] %></p>
         <h1 class="section-title max-w-[600px]"><%= @page[:heading] %></h1>
-        <p class="mt-7 max-w-[560px] text-[15px] leading-[1.9] text-white/75"><%= @page[:intro] %></p>
+        <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75"><%= @page[:intro] %></p>
         <a href="/kontakt-os/" class="button button-light mt-9">Få et uforpligtende tilbud <span class="arrow">↗</span></a>
-      </div>
-      <div class="relative h-[320px] md:h-[420px] lg:h-full lg:min-h-[580px]">
-        <img src="<%= @page[:image] %>" alt="<%= @page[:image_alt] %>" class="h-full min-h-[320px] w-full object-cover md:min-h-[420px] lg:min-h-[580px]">
-        <% if @page[:hero_video] %>
-          <video class="service-hero-video" autoplay muted loop playsinline preload="metadata" poster="<%= @page[:image] %>" aria-hidden="true">
-            <source src="<%= @page[:hero_video] %>" type="video/mp4">
-          </video>
+        <% if @page[:showcases] %>
+          <div class="service-hero__tabs <%= 'sr-only' if @page[:showcases].one? %>" role="tablist" aria-label="Vælg fagområde">
+            <% @page[:showcases].each_with_index do |(key, label), index| %>
+              <button id="project-tab-<%= key %>" class="service-hero__tab<%= ' is-active' if index.zero? %>" type="button" role="tab" aria-selected="<%= index.zero? %>" aria-controls="project-feature" data-showcase="<%= key %>" <%= 'tabindex="-1"' unless index.zero? %>><%= label %></button>
+            <% end %>
+          </div>
+          <p class="mt-6 max-w-[480px] text-[11px] leading-relaxed text-white/65">Billederne er visuelle referencer. De er ikke dokumentation for et bestemt Grønneled-projekt.</p>
         <% end %>
       </div>
+      <% if @page[:showcases] %>
+        <% first_showcase = @page[:showcases].first.first %>
+        <div id="project-feature" class="project-feature__image w-full self-center" role="tabpanel" aria-labelledby="project-tab-<%= first_showcase %>" tabindex="0" data-detail-image>
+            <img src="<%= first_showcase == 'gulv' ? '/images/gulv_ai.png' : @page[:image] %>" alt="<%= first_showcase == 'gulv' ? 'Visuel reference på et trægulv' : @page[:image_alt] %>" data-showcase-image>
+            <span class="project-feature__stamp">Visuel reference</span>
+            <% %w[one two three].each_with_index do |position, index| %>
+              <button class="detail-pin detail-pin--<%= position %>" type="button" aria-label="Vis detalje <%= index + 1 %>" aria-expanded="false" aria-controls="detail-note" data-detail-toggle><%= format('%02d', index + 1) %></button>
+            <% end %>
+            <div class="detail-note" id="detail-note" hidden>
+              <button type="button" class="detail-note__close" aria-label="Luk detalje" data-detail-close>×</button>
+              <span class="eyebrow" data-detail-title></span>
+              <p data-detail-text></p>
+            </div>
+            <% if @page[:hero_video] %>
+              <video class="service-hero-video" controls playsinline preload="none" poster="<%= @page[:image] %>" aria-label="Video fra et tømrerprojekt">
+                <source src="<%= @page[:hero_video] %>" type="video/mp4">
+              </video>
+            <% end %>
+        </div>
+      <% else %>
+        <div class="relative h-[320px] md:h-[420px] lg:h-full lg:min-h-[580px]">
+          <img src="<%= @page[:image] %>" alt="<%= @page[:image_alt] %>" class="h-full min-h-[320px] w-full object-cover md:min-h-[420px] lg:min-h-[580px]">
+          <% if @page[:hero_video] %>
+            <video class="service-hero-video" controls playsinline preload="none" poster="<%= @page[:image] %>" aria-label="Video fra et tømrerprojekt">
+              <source src="<%= @page[:hero_video] %>" type="video/mp4">
+            </video>
+          <% end %>
+        </div>
+      <% end %>
     </div>
   </section>
-
-  <div class="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-[240px_1fr] lg:gap-20">
+  <div class="service-content wrap grid gap-12 py-20 md:py-28 lg:grid-cols-[240px_1fr] lg:gap-20">
     <aside aria-label="Vores ydelser">
-      <p class="eyebrow mb-5 text-[#81976c]">Det laver vi</p>
+      <p class="eyebrow mb-5 text-[#81976c]">Det vi laver</p>
       <nav class="flex flex-col border-t border-[#d6d9cd] text-[13px]">
         <% service_pages.each do |slug, page| %>
           <a class="nav-link border-b border-[#d6d9cd] py-4" href="/<%= slug %>/" <%= 'aria-current="page"' if current_page?("/#{slug}/") %>><%= page[:title] %></a>
+          <% end %>
+        </nav>
+      </aside>
+      <div class="max-w-[760px]">
+        <% @page[:sections].each_with_index do |section, index| %>
+          <section class="service-section" aria-labelledby="section-<%= index %>">
+            <p class="eyebrow mb-4 text-[#91a184]"><%= format("%02d", index + 1) %> / <%= @page[:title] %></p>
+            <h2 id="section-<%= index %>" class="font-display text-[28px] font-medium leading-tight tracking-[-.04em] md:text-[36px]"><%= section[:title] %></h2>
+            <% section[:paragraphs].each do |paragraph| %>
+              <p class="mt-5 text-[16px] leading-[1.9] text-muted"><%= paragraph %></p>
+            <% end %>
+            <% if section[:image] %>
+              <img src="<%= section[:image] %>" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
+            <% end %>
+            <% if section[:points] %>
+              <dl class="mt-7 grid gap-6 border-l-2 border-[#b8ce9a] pl-6">
+                <% section[:points].each do |title, description| %>
+                  <div>
+                    <dt class="text-[15px] font-bold text-forest"><%= title %></dt>
+                    <dd class="mt-2 text-[15px] leading-[1.8] text-muted"><%= description %></dd>
+                  </div>
+                <% end %>
+              </dl>
+            <% end %>
+          </section>
         <% end %>
-      </nav>
-    </aside>
-    <div class="max-w-[760px]">
-      <% @page[:sections].each_with_index do |section, index| %>
-        <section class="service-section" aria-labelledby="section-<%= index %>">
-          <p class="eyebrow mb-4 text-[#91a184]"><%= format("%02d", index + 1) %> / <%= @page[:title] %></p>
-          <h2 id="section-<%= index %>" class="font-display text-[28px] font-medium leading-tight tracking-[-.04em] md:text-[36px]"><%= section[:title] %></h2>
-          <% section[:paragraphs].each do |paragraph| %>
-            <p class="mt-5 text-[15px] leading-[1.9] text-muted"><%= paragraph %></p>
-          <% end %>
-          <% if section[:points] %>
-            <dl class="mt-7 grid gap-6 border-l-2 border-[#b8ce9a] pl-6">
-              <% section[:points].each do |title, description| %>
-                <div><dt class="text-[14px] font-bold text-forest"><%= title %></dt><dd class="mt-2 text-[14px] leading-[1.8] text-muted"><%= description %></dd></div>
-              <% end %>
-            </dl>
-          <% end %>
-        </section>
-      <% end %>
+      </div>
     </div>
-  </div>
-  <%= erb :contact_cta %>
-</main>
+    <%= erb :contact_cta %>
+  </main>
