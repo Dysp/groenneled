@@ -2,9 +2,12 @@ require "sinatra/base"
 require "digest"
 require "cgi"
 require_relative "pages"
+require_relative "search_metadata"
 require_relative "contact_delivery"
 
 class App < Sinatra::Base
+  include SearchMetadata
+
   set :contact_delivery, ContactDelivery
 
   helpers do
@@ -29,7 +32,48 @@ class App < Sinatra::Base
     end
   end
 
+  get "/robots.txt" do
+    content_type :txt
+    "User-agent: *\nAllow: /\n\nSitemap: #{SITE_URL}/sitemap.xml\n"
+  end
+
+  get "/sitemap.xml" do
+    content_type "application/xml"
+    paths = ["/", *service_pages.keys.map { |slug| "/#{slug}/" }, "/kontakt-os/", "/cookie-politik/"]
+    urls = paths.map { |path| "  <url><loc>#{h(SITE_URL + path)}</loc></url>" }
+    <<~XML
+      <?xml version="1.0" encoding="UTF-8"?>
+      <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      #{urls.join("\n")}
+      </urlset>
+    XML
+  end
+
+  get "/llms.txt" do
+    content_type :txt
+    services = service_pages.map do |slug, page|
+      "- [#{page[:title]}](#{SITE_URL}/#{slug}/): #{page[:description]}"
+    end
+    <<~TEXT
+      # #{COMPANY_NAME}
+
+      > #{HOME_DESCRIPTION}
+
+      ## Ydelser
+
+      #{services.join("\n")}
+
+      ## Virksomhed og kontakt
+
+      - [Om #{COMPANY_NAME}](#{SITE_URL}/): CVR #{CVR}.
+      - [Ofte stillede spørgsmål](#{SITE_URL}/#faq): Arbejdsområde, AB Forbruger og totalentreprise.
+      - [Kontakt](#{SITE_URL}/kontakt-os/): #{PHONE} eller #{EMAIL}.
+    TEXT
+  end
+
   get "/" do
+    @title = "Tømrer i Brøndby"
+    @description = HOME_DESCRIPTION
     erb :index
   end
 
@@ -44,13 +88,14 @@ class App < Sinatra::Base
 
   get %r{/kontakt-os/?} do
     @title = "Kontakt os"
-    @description = "Kontakt Grønneled Tømrerentreprise i Brøndby på 93 93 87 35 eller info@groenneled.dk. Få en uforpligtende snak om dit projekt."
+    @description = CONTACT_DESCRIPTION
     headers "Cache-Control" => "no-store"
     erb :contact
   end
 
   post "/kontakt-os/" do
     @title = "Kontakt os"
+    @description = CONTACT_DESCRIPTION
     headers "Cache-Control" => "no-store"
     content_length = request.content_length.to_s
     if !content_length.match?(/\A\d+\z/) || content_length.to_i > 16_384

@@ -14,10 +14,34 @@ paths = %w[
   /cookie-politik/
 ]
 responses = {}
+origin = "https://groenneled.dk"
+robots = request.get("/robots.txt")
+raise "Missing crawler access or sitemap" unless robots.ok? && robots.media_type == "text/plain" && robots.body.include?("User-agent: *\nAllow: /") && robots.body.include?("Sitemap: #{origin}/sitemap.xml")
+sitemap = request.get("/sitemap.xml")
+raise "Missing XML sitemap" unless sitemap.ok? && sitemap.media_type == "application/xml"
+locations = sitemap.body.scan(%r{<loc>([^<]+)</loc>}).flatten
+raise "Sitemap must list exactly the canonical pages" unless locations.sort == paths.map { |path| origin + path }.sort
+directory = request.get("/llms.txt")
+raise "Missing assistant directory" unless directory.ok? && directory.media_type == "text/plain" && directory.body.include?("#{origin}/kontakt-os/")
+
+def metadata(body)
+  JSON.parse(body[%r{<script type="application/ld\+json">(.*?)</script>}m, 1]).fetch("@graph")
+end
 
 paths.each do |path|
   response = request.get(path)
   raise "#{path}: expected 200, got #{response.status}" unless response.status == 200
+  canonical = origin + path
+  raise "#{path}: wrong canonical" unless response.body.scan(/rel="canonical" href="([^"]+)"/).flatten == [canonical]
+  raise "#{path}: wrong sharing URL" unless response.body.include?(%(property="og:url" content="#{canonical}"))
+  raise "#{path}: not indexable" if response.body.include?("noindex")
+  image = response.body[/property="og:image" content="([^"]+)"/, 1]
+  raise "#{path}: invalid preview" unless image.start_with?("#{origin}/images/") && request.get(URI(image).path).ok?
+  graph = metadata(response.body)
+  page = graph.find { |node| node["url"] == canonical && node["@type"].end_with?("Page") }
+  raise "#{path}: incorrect page metadata" unless page && page["name"] == CGI.unescapeHTML(response.body[/<title>(.*?)<\/title>/, 1])
+  company = graph.find { |node| node["@id"] == page.dig("about", "@id") }
+  raise "#{path}: inconsistent company details" unless company && [company["email"], company["telephone"], company.dig("identifier", "value")].all? { |value| response.body.split("</head>").last.include?(value) }
   raise "#{path}: missing page heading" unless response.body.scan(/<h1\b/).size == 1
   %w[header main footer].each do |element|
     raise "#{path}: expected one #{element}" unless response.body.scan(/<#{element}\b/).size == 1
@@ -32,6 +56,9 @@ paths.each do |path|
 end
 
 homepage = responses.fetch("/")
+raise "Tracking parameters should not change page metadata" unless request.get("/tag?utm_source=chatgpt.com").body == responses.fetch("/tag/")
+raise "Confirmation should not be indexed" unless request.get("/kontakt-os/?sent=1").body.include?('name="robots" content="noindex"')
+raise "Contact page schema missing" unless metadata(responses.fetch("/kontakt-os/")).any? { |node| node["@type"] == "ContactPage" }
 stylesheet = File.read(File.join(App.public_folder, "application.css"))
 raise "Stylesheet URL should use its content version" unless homepage.include?(%(/application.css?v=#{Digest::SHA256.hexdigest(stylesheet)[0, 12]}))
 javascript = File.read(File.join(App.public_folder, "application.js"))
@@ -86,6 +113,12 @@ raise "Pages should have unique titles" unless responses.values.map { |body| bod
 
 SERVICE_PAGES.each do |slug, page|
   body = responses.fetch("/#{slug}/")
+  url = "#{origin}/#{slug}/"
+  raise "#{slug}: missing assistant link" unless directory.body.include?("(#{url}): #{page[:description]}")
+  web_page = metadata(body).find { |node| node["@type"] == "WebPage" }
+  service = web_page.fetch("mainEntity")
+  raise "#{slug}: wrong service metadata" unless service["@type"] == "Service" && service["description"] == page[:description] && service["provider"] == web_page["about"]
+  raise "#{slug}: wrong breadcrumb" unless web_page.dig("breadcrumb", "itemListElement").map { |item| item["item"] } == ["#{origin}/", url]
   raise "#{slug}: missing configured hero image" unless body.include?(%(src="#{page[:image]}"))
   raise "#{slug}: shared placeholder video should not autoplay" if body.include?("autoplay")
   next unless page[:showcases]
@@ -107,7 +140,7 @@ floor_page = responses.fetch("/gulv-loft/")
 end
 
 responses.each do |path, body|
-  body.scan(/(?:href|src)="([^"]+)"/).flatten.each do |url|
+  body.scan(/(?:href|src|srcset)="([^"]+)"/).flatten.each do |url|
     next unless url.start_with?("/", "#")
 
     destination, fragment = url.split("#", 2)
@@ -143,4 +176,4 @@ end
   raise "#{path}: expected 404" unless request.get(path).status == 404
 end
 
-puts "Passed: all #{paths.size} pages, slashless routes, unique titles, shared layout, local links, images and anchors."
+puts "Passed: all #{paths.size} pages, discovery files, canonical URLs, structured data, previews, shared layout, local links, images and anchors."

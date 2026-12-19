@@ -18,8 +18,9 @@
       </div>
       <% if @page[:showcases] %>
         <% first_showcase = @page[:showcases].first.first %>
+        <% hero_image = first_showcase == 'gulv' ? '/images/gulv_ai.png' : @page[:image] %>
         <div id="project-feature" class="project-feature__image w-full self-center" role="tabpanel" aria-labelledby="project-tab-<%= first_showcase %>" tabindex="0" data-detail-image>
-            <img src="<%= first_showcase == 'gulv' ? '/images/gulv_ai.png' : @page[:image] %>" alt="<%= first_showcase == 'gulv' ? 'Visuel reference på et trægulv' : @page[:image_alt] %>" data-showcase-image>
+          <img src="<%= hero_image %>" srcset="<%= hero_image.delete_suffix('.png') %>.webp" fetchpriority="high" alt="<%= first_showcase == 'gulv' ? 'Visuel reference på et trægulv' : @page[:image_alt] %>" data-showcase-image>
             <span class="project-feature__stamp">Visuel reference</span>
             <% %w[one two three].each_with_index do |position, index| %>
               <button class="detail-pin detail-pin--<%= position %>" type="button" aria-label="Vis detalje <%= index + 1 %>" aria-expanded="false" aria-controls="detail-note" data-detail-toggle><%= format('%02d', index + 1) %></button>
@@ -37,7 +38,7 @@
         </div>
       <% else %>
         <div class="relative h-[320px] md:h-[420px] lg:h-full lg:min-h-[580px]">
-          <img src="<%= @page[:image] %>" alt="<%= @page[:image_alt] %>" class="h-full min-h-[320px] w-full object-cover md:min-h-[420px] lg:min-h-[580px]">
+          <img src="<%= @page[:image] %>" srcset="<%= @page[:image].delete_suffix('.png') %>.webp" fetchpriority="high" alt="<%= @page[:image_alt] %>" class="h-full min-h-[320px] w-full object-cover md:min-h-[420px] lg:min-h-[580px]">
           <% if @page[:hero_video] %>
             <video class="service-hero-video" controls playsinline preload="none" poster="<%= @page[:image] %>" aria-label="Video fra et tømrerprojekt">
               <source src="<%= @page[:hero_video] %>" type="video/mp4">
@@ -65,7 +66,7 @@
               <p class="mt-5 text-[16px] leading-[1.9] text-muted"><%= paragraph %></p>
             <% end %>
             <% if section[:image] %>
-              <img src="<%= section[:image] %>" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
+              <img src="<%= section[:image] %>" srcset="<%= section[:image].delete_suffix('.png') %>.webp" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
             <% end %>
             <% if section[:points] %>
               <dl class="mt-7 grid gap-6 border-l-2 border-[#b8ce9a] pl-6">

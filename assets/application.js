@@ -148,6 +148,7 @@ function selectShowcase(tab) {
     const clearTransition = () => image.classList.remove('is-changing');
     image.addEventListener('load', clearTransition, { once: true });
     image.addEventListener('error', clearTransition, { once: true });
+    image.srcset = content.image.replace(/\.png$/, '.webp');
     image.src = content.image;
   }
   image.alt = content.alt;

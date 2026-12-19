@@ -30,6 +30,7 @@ SERVICE_PAGES = {
   },
   "gulv-loft" => {
     title: "Gulv & loft",
+    search_title: "Gulvlægning og montering af lofter",
     description: "Nye gulve og lofter til bolig og erhverv. Få rådgivning om træ, laminat, parket, gipslofter og akustik hos Grønneled.",
     eyebrow: "Rammerne om hverdagen",
     heading: "Et nyt rum begynder med rammerne.",
@@ -63,6 +64,7 @@ SERVICE_PAGES = {
   },
   "kokken" => {
     title: "Køkken",
+    search_title: "Køkkenmontering og renovering",
     description: "Opsætning af nye køkkener og renovering af eksisterende. Grønneled hjælper med skabe, fronter, bordplader og funktionel indretning.",
     eyebrow: "Hjemmets hjerte",
     heading: "Et køkken til din hverdag.",
@@ -144,6 +146,7 @@ SERVICE_PAGES = {
   },
   "andet" => {
     title: "Andet tømrerarbejde",
+    search_title: "Skure, overdækninger og specialopgaver",
     description: "Skure, overdækninger og specialtilpasset tømrerarbejde. Grønneled hjælper med at føre dine idéer ud i livet.",
     eyebrow: "Dine egne idéer",
     heading: "Plads til projekter i alle størrelser.",

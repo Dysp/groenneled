@@ -3,9 +3,28 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<%= @description || 'Grønneled Tømrerentreprise i Brøndby. Kvalitetshåndværk inden for tømrerarbejde, renovering og totalentreprise.' %>">
+    <link rel="canonical" href="<%= h(canonical_url) %>">
+    <% if request.post? || (current_page?("/kontakt-os/") && params['sent'] == '1') %>
+      <meta name="robots" content="noindex">
+    <% else %>
+      <meta name="robots" content="max-image-preview:large">
+    <% end %>
+    <title><%= h(page_title) %></title>
+    <meta name="description" content="<%= h(@description) %>">
+    <meta property="og:locale" content="da_DK">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<%= h(SearchMetadata::COMPANY_NAME) %>">
+    <meta property="og:title" content="<%= h(page_title) %>">
+    <meta property="og:description" content="<%= h(@description) %>">
+    <meta property="og:url" content="<%= h(canonical_url) %>">
+    <meta property="og:image" content="<%= h(preview_image) %>">
+    <meta property="og:image:alt" content="<%= h(@page ? @page[:image_alt] : SearchMetadata::COMPANY_NAME) %>">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json"><%= structured_data %></script>
     <meta name="theme-color" content="#173a2d">
-    <title><%= @title ? "#{@title} | Grønneled Tømrerentreprise" : "Grønneled Tømrerentreprise | Godt håndværk holder" %></title>
+    <% if current_page?("/") %>
+      <link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high">
+    <% end %>
     <link rel="stylesheet" href="/application.css?v=<%= stylesheet_version %>">
     <script type="module" src="/application.js?v=<%= javascript_version %>"></script>
   </head>
