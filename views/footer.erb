@@ -1,15 +1,13 @@
-<footer class="bg-[#142f25] text-white">
+<footer class="bg-forest text-white">
   <div class="wrap grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-20">
     <div>
-      <a href="/" class="inline-block rounded-sm bg-[#dfe8d1] p-3">
-        <img src="/images/groenneled-logo.png" srcset="/images/groenneled-logo.webp" alt="Grønneled Tømrerentreprise" class="h-32 w-32 object-contain" />
-      </a>
+      <a href="/" class="font-display text-4xl">Grønneled</a>
       <p class="mt-6 max-w-[270px] text-[14px] leading-[1.8] text-white/60">
-        Kærlighed til håndværket og omtanke for hvert eneste projekt.
+        Totalentreprise og tømrerarbejde for private på Østsjælland og i Nordsjælland.
       </p>
     </div>
     <div>
-      <p class="eyebrow mb-5 text-[#a5bd87]">Det vi laver</p>
+      <p class="eyebrow mb-5">Kompetencer</p>
       <div class="flex flex-col gap-3 text-[14px] text-white/75">
         <% service_pages.each do |slug, page| %>
           <a href="/<%= slug %>/"><%= page[:title] %></a>
@@ -19,12 +17,12 @@
       </div>
     </div>
     <div>
-      <p class="eyebrow mb-5 text-[#a5bd87]">Kontakt os</p>
+      <p class="eyebrow mb-5">Kontakt os</p>
       <div class="flex flex-col gap-3 text-[14px] text-white/75">
         <a href="/kontakt-os/">Lad os tale om dit projekt ↗</a>
-        <a class="contact-detail-link" href="tel:+4593938735"><svg class="contact-icon text-[#a5bd87]" aria-hidden="true"><use href="#icon-phone"></use></svg>93 93 87 35</a>
-        <a class="contact-detail-link" href="mailto:info@groenneled.dk"><svg class="contact-icon text-[#a5bd87]" aria-hidden="true"><use href="#icon-mail"></use></svg>info@groenneled.dk</a>
-        <span class="contact-detail-link"><svg class="contact-icon text-[#a5bd87]" aria-hidden="true"><use href="#icon-id"></use></svg>CVR: 44420163</span>
+        <a class="contact-detail-link" href="tel:+4593938735"><svg class="contact-icon text-mist" aria-hidden="true"><use href="#icon-phone"></use></svg>93 93 87 35</a>
+        <a class="contact-detail-link" href="mailto:info@groenneled.dk"><svg class="contact-icon text-mist" aria-hidden="true"><use href="#icon-mail"></use></svg>info@groenneled.dk</a>
+        <span class="contact-detail-link"><svg class="contact-icon text-mist" aria-hidden="true"><use href="#icon-id"></use></svg>CVR: 44420163</span>
       </div>
     </div>
   </div>

@@ -8,15 +8,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        forest: '#173a2d',
-        ink: '#1e2923',
-        cream: '#f5f4ed',
-        lime: '#d8e7ae',
-        muted: '#6e786f'
+        forest: '#20382e',
+        ink: '#242c27',
+        cream: '#fafbf9',
+        mist: '#e8efec',
+        rule: '#cdd8d2',
+        lime: '#e8e7e1',
+        muted: '#4f5d55'
       },
       fontFamily: {
-        sans: ['Manrope', 'sans-serif'],
-        display: ['"DM Sans"', 'sans-serif']
+        sans: ['"DM Sans"', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'serif']
       }
     }
   },

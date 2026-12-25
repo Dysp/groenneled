@@ -51,7 +51,8 @@ class App < Sinatra::Base
 
   get "/llms.txt" do
     content_type :txt
-    services = service_pages.map do |slug, page|
+    services = ([HOME_SERVICE] | service_pages.keys).map do |slug|
+      page = service_pages.fetch(slug)
       "- [#{page[:title]}](#{SITE_URL}/#{slug}/): #{page[:description]}"
     end
     <<~TEXT
@@ -59,20 +60,20 @@ class App < Sinatra::Base
 
       > #{HOME_DESCRIPTION}
 
-      ## Ydelser
+      ## Ydelser til private boligejere
 
       #{services.join("\n")}
 
       ## Virksomhed og kontakt
 
       - [Om #{COMPANY_NAME}](#{SITE_URL}/): CVR #{CVR}.
-      - [Ofte stillede spørgsmål](#{SITE_URL}/#faq): Arbejdsområde, AB Forbruger og totalentreprise.
+      - [Ofte stillede spørgsmål](#{SITE_URL}/#faq): Hvornår giver totalentreprise mening, og hvad er AB Forbruger?
       - [Kontakt](#{SITE_URL}/kontakt-os/): #{PHONE} eller #{EMAIL}.
     TEXT
   end
 
   get "/" do
-    @title = "Tømrer i Brøndby"
+    @title = "Totalentreprise til private på Østsjælland og i Nordsjælland"
     @description = HOME_DESCRIPTION
     erb :index
   end

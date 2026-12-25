@@ -1,12 +1,12 @@
 <main id="main-content">
   <section class="bg-forest text-white">
     <div class="grid lg:grid-cols-2">
-      <div class="px-6 py-16 md:px-12 md:py-24 lg:pl-[14.4%] lg:pr-12">
+      <div class="service-hero__copy">
         <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:text-white">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page"><%= @page[:title] %></span></nav>
-        <p class="eyebrow mb-6 text-[#b8ce9a]"><%= @page[:eyebrow] %></p>
+        <p class="eyebrow mb-6"><%= @page[:eyebrow] %></p>
         <h1 class="section-title max-w-[600px]"><%= @page[:heading] %></h1>
         <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75"><%= @page[:intro] %></p>
-        <a href="/kontakt-os/" class="button button-light mt-9">Få et uforpligtende tilbud <span class="arrow">↗</span></a>
+        <a href="/kontakt-os/" class="button button-light mt-9">Tal med os om dit projekt <i data-lucide="arrow-up-right"></i></a>
         <% if @page[:showcases] %>
           <div class="service-hero__tabs <%= 'sr-only' if @page[:showcases].one? %>" role="tablist" aria-label="Vælg fagområde">
             <% @page[:showcases].each_with_index do |(key, label), index| %>
@@ -48,20 +48,11 @@
       <% end %>
     </div>
   </section>
-  <div class="service-content wrap grid gap-12 py-20 md:py-28 lg:grid-cols-[240px_1fr] lg:gap-20">
-    <aside aria-label="Vores ydelser">
-      <p class="eyebrow mb-5 text-[#81976c]">Det vi laver</p>
-      <nav class="flex flex-col border-t border-[#d6d9cd] text-[13px]">
-        <% service_pages.each do |slug, page| %>
-          <a class="nav-link border-b border-[#d6d9cd] py-4" href="/<%= slug %>/" <%= 'aria-current="page"' if current_page?("/#{slug}/") %>><%= page[:title] %></a>
-          <% end %>
-        </nav>
-      </aside>
+  <div class="service-content wrap section-space grid gap-12 lg:gap-20">
       <div class="max-w-[760px]">
         <% @page[:sections].each_with_index do |section, index| %>
           <section class="service-section" aria-labelledby="section-<%= index %>">
-            <p class="eyebrow mb-4 text-[#91a184]"><%= format("%02d", index + 1) %> / <%= @page[:title] %></p>
-            <h2 id="section-<%= index %>" class="font-display text-[28px] font-medium leading-tight tracking-[-.04em] md:text-[36px]"><%= section[:title] %></h2>
+            <h2 id="section-<%= index %>" class="font-display text-[28px] font-medium leading-tight md:text-[36px]"><%= section[:title] %></h2>
             <% section[:paragraphs].each do |paragraph| %>
               <p class="mt-5 text-[16px] leading-[1.9] text-muted"><%= paragraph %></p>
             <% end %>
@@ -69,7 +60,7 @@
               <img src="<%= section[:image] %>" srcset="<%= section[:image].delete_suffix('.png') %>.webp" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
             <% end %>
             <% if section[:points] %>
-              <dl class="mt-7 grid gap-6 border-l-2 border-[#b8ce9a] pl-6">
+              <dl class="mt-7 grid gap-6 border-l-2 border-rule pl-6">
                 <% section[:points].each do |title, description| %>
                   <div>
                     <dt class="text-[15px] font-bold text-forest"><%= title %></dt>
@@ -81,6 +72,14 @@
           </section>
         <% end %>
       </div>
+      <aside aria-label="Vores ydelser">
+        <p class="eyebrow mb-5">Kompetencer</p>
+        <nav class="flex flex-col border-t border-rule text-[13px]">
+          <% service_pages.each do |slug, page| %>
+            <a class="nav-link border-b border-rule py-4" href="/<%= slug %>/" <%= 'aria-current="page"' if current_page?("/#{slug}/") %>><%= page[:title] %></a>
+          <% end %>
+        </nav>
+      </aside>
     </div>
     <%= erb :contact_cta %>
   </main>

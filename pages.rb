@@ -31,10 +31,10 @@ SERVICE_PAGES = {
   "gulv-loft" => {
     title: "Gulv & loft",
     search_title: "Gulvlægning og montering af lofter",
-    description: "Nye gulve og lofter til bolig og erhverv. Få rådgivning om træ, laminat, parket, gipslofter og akustik hos Grønneled.",
+    description: "Nye gulve og lofter til din bolig. Få rådgivning om træ, laminat, parket, gipslofter og akustik hos Grønneled.",
     eyebrow: "Rammerne om hverdagen",
     heading: "Et nyt rum begynder med rammerne.",
-    intro: "Smukke gulve og gennemtænkte lofter giver dit hjem en ny atmosfære. Vi hjælper private og erhverv med rådgivning, materialevalg og udførelse – både ved nybyggeri og renovering.",
+    intro: "Skal du lægge stue og køkken sammen eller renovere et helt hus? Vi hjælper dig med at vælge gulve og lofter, der passer til rummenes brug og akustik.",
     image: "/images/loft_ai.png",
     image_alt: "Illustration af et loft med synlige bjælker og ovenlys",
     showcases: [["gulv", "Gulv"], ["loft", "Loft"]],
@@ -44,10 +44,10 @@ SERVICE_PAGES = {
         paragraphs: ["Vi starter med at tale om dine ønsker, rummets brug og ejendommens karakter. Sammen finder vi materialer og løsninger, der både er flotte, funktionelle og holdbare.", "Fra traditionelle træsorter og massive plankegulve til et mere moderne udtryk rådgiver vi om mulighederne, så resultatet passer til din stil."]
       },
       {
-        title: "Nye gulve til bolig og erhverv",
+        title: "Nye gulve i boligen",
         image: "/images/gulv_ai.png",
         image_alt: "Illustration af et lyst trægulv",
-        paragraphs: ["Vi lægger blandt andet træ-, laminat- og parketgulve i private hjem, kontorer, butikker og andre erhvervslokaler. Materiale og udførelse tilpasses rummets behov og den daglige belastning."],
+        paragraphs: ["Vi lægger blandt andet træ-, laminat- og parketgulve. Når flere rum skal have samme gulv, ser vi på underlaget, gulvhøjden og overgangene ved dørene."],
         points: [
           ["Komfort og udtryk", "Et nyt gulv kan ændre hele rummets stemning. Vi hjælper med at finde balancen mellem udseende, komfort og funktion."],
           ["Indeklima og vedligeholdelse", "Vi taler om rengøring og materialevalg, så gulvet passer til din hverdag."],
@@ -123,24 +123,25 @@ SERVICE_PAGES = {
   },
   "total-entrepriser-renoveringer" => {
     title: "Totalentreprise & renovering",
-    description: "Totalentreprise og totalrenovering af bolig og erhverv. Én kontaktperson, samlet projektstyring og kvalitet fra idé til færdigt resultat.",
-    eyebrow: "Fra idé til færdigt resultat",
-    heading: "Hele projektet. I trygge hænder.",
-    intro: "En gennemgribende boligrenovering, nye kontorrammer eller en større ombygning. Vi samler trådene og fører dit byggeprojekt fra de første planer til den afsluttende finish.",
+    search_title: "Totalentreprise ved renovering, ombygning og tilbygning",
+    description: "Skal huset renoveres, bygges om eller ud? Få én aftale om projektering og udførelse med Grønneled på Østsjælland og i Nordsjælland, herunder København.",
+    eyebrow: "Renovering, ombygning og tilbygning",
+    heading: "Totalentreprise til private boligejere",
+    intro: "Mangler du et værelse, eller skal hele huset renoveres? Vi hjælper dig med at afklare, om en ny planløsning er nok, eller om der skal en tilbygning til. Vi arbejder på Østsjælland og i Nordsjælland, herunder København.",
     image: "/images/totaltentreprise_ai.png",
     image_alt: "Illustration af et moderne hus med tilbygning og træterrasse",
     sections: [
       {
-        title: "Totalentreprise – én kontakt, samlet ansvar",
-        paragraphs: ["Med en totalentreprise får du én kontaktperson og én virksomhed, der styrer projektet. Vi tager hånd om planlægning og koordinering, så du har overblik over byggeprocessen.", "Gennem vores netværk af samarbejdspartnere samler vi de nødvendige fag, fra arkitektur og konstruktion til el og VVS. Arbejdet koordineres med fokus på gældende krav, tidsplan og budget."]
+        title: "Hvad omfatter en totalentreprise?",
+        paragraphs: ["Du indgår én aftale med Grønneled om både projektering og udførelse. Vi koordinerer arbejdet med de rådgivere og håndværkere, der skal med i projektet, fra ingeniør til elektriker og VVS-installatør.", "Start med at beskrive, hvad der skal fungere bedre i hverdagen. Tag gerne en plantegning og et budget med til den første samtale. Så kan vi gennemgå dine prioriteter og afklare, hvad tilbuddet skal omfatte."]
       },
       {
-        title: "En ny begyndelse i de eksisterende rammer",
-        paragraphs: ["Vi renoverer både ældre boliger og moderne erhvervslokaler. Sammen finder vi ud af, hvordan rammerne kan udnyttes bedre og tilpasses dine ønsker til udtryk og funktion.", "En totalrenovering kan omfatte hele boligen, køkken og bad eller energivenlige forbedringer. Vi rådgiver om materialer og prioriteringer, så du får mest muligt ud af projektet og dit budget."]
+        title: "Større ombygninger og totalrenovering af huset",
+        paragraphs: ["Et nyt køkkenalrum kan kræve mere end at fjerne en væg. Før vi planlægger arbejdet, skal vi vide, om væggen er bærende, hvor vand og afløb kan føres, og hvordan gulvene mødes.", "Vil du blive boende under renoveringen? Så gennemgår vi, hvornår køkken og bad er ude af brug, og om arbejdet kan deles op i etaper, så du stadig har adgang til de rum, du har brug for."]
       },
       {
-        title: "Kvalitet, kommunikation og tillid",
-        paragraphs: ["Et godt resultat kræver både præcision i håndværket og en åben dialog. Vi holder dig informeret om fremdriften, så du ved, hvad der sker, og hvad næste skridt er.", "Med faguddannede tømrere, erfaring i projektstyring og blik for detaljerne arbejder vi for løsninger, der er funktionelle, gennemførte og holdbare."]
+        title: "Sådan hænger tilbygningen sammen med huset",
+        paragraphs: ["Når du bygger en stue eller et værelse til, ændrer du også de rum, der ligger op til tilbygningen. Vi ser på, hvor åbningen skal være, hvordan du kommer ud i haven, og hvor meget dagslys der er tilbage i de eksisterende rum.", "Inden projektet lægges fast, gennemgår vi, hvordan tag, facade og gulvniveauer kan passe sammen. Vi afklarer også, hvem der står for tegninger og ansøgning om byggetilladelse."]
       }
     ]
   },

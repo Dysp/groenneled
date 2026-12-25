@@ -50,7 +50,36 @@ raise "Slack mention was not escaped" unless delivery.sent.last.fetch("text").in
 end
 delivery.deliver(params.reject { |key, _| %w[address city company].include?(key) }, "127.0.0.1")
 
+project = {
+  "project_type" => "Renovering og tilbygning", "project_size" => "50 til under 100 m²",
+  "budget" => "1 til under 2 mio. kr.", "planned_start" => "Om 3-6 måneder",
+  "project_location" => "2605 Brøndby", "project_description" => "Nyt køkken\nEkstra værelse",
+  "project_link" => "https://example.com/plan?side=1&vis=alle"
+}
 delivery = FakeDelivery.new(config)
+delivery.deliver(params.merge(project), "127.0.0.1")
+email = delivery.send(:message_text, delivery.sent.first)
+slack = delivery.sent.last
+project.each do |key, value|
+  raise "Email missing #{key}" unless email.include?(value)
+  raise "Slack missing #{key}" unless slack.fetch("text").include?(value.gsub("&", "&amp;"))
+end
+raise "Slack must not preview links" unless slack.fetch("unfurl_links") == false && slack.fetch("unfurl_media") == false
+delivery.deliver(params.merge(project.transform_values { "" }), "127.0.0.1")
+raise "Blank project details should be omitted" if delivery.sent.last.fetch("text").include?("Projekttype:")
+
+delivery = FakeDelivery.new(config)
+%w[project_type project_size budget planned_start].each do |field|
+  expect_error(ContactDelivery::Invalid) { delivery.deliver(params.merge(field => "ukendt"), "127.0.0.1") }
+end
+[{ "project_location" => "By\nVej" }, { "project_location" => "x" * 151 },
+ { "project_description" => "x" * 2001 }, { "project_description" => ["tekst"] },
+ { "project_link" => "https://example.com/" + "x" * 2048 }].each do |change|
+  expect_error(ContactDelivery::Invalid) { delivery.deliver(params.merge(change), "127.0.0.1") }
+end
+["http://example.com/plan", "https:///plan", "https://user@example.com/plan", "https://bad url", "javascript:void(0)"].each do |link|
+  expect_error(ContactDelivery::Invalid) { delivery.deliver(params.merge("project_link" => link), "127.0.0.1") }
+end
 [{ "website" => "spam" }, { "email" => "bad\r\nBcc: spam@example.com" }, { "message" => "x" * 5001 }, { "address" => "x" * 201 }, { "city" => "A\nB" }, { "company" => "x" * 151 }, { "cf-turnstile-response" => "" }].each do |change|
   expect_error(ContactDelivery::Invalid) { delivery.deliver(params.merge(change), "127.0.0.1") }
 end
@@ -91,25 +120,44 @@ original_delivery = App.contact_delivery
 original_site_key = ENV["TURNSTILE_SITE_KEY"]
 begin
   App.set :contact_delivery, RouteDelivery
-  ENV["TURNSTILE_SITE_KEY"] = "test-site-key"
   request = Rack::MockRequest.new(App)
+  ENV.delete("TURNSTILE_SITE_KEY")
+  fallback = request.get("/kontakt-os/").body
+  notice = fallback[/<p class="contact-notice[^>]*>.*?<\/p>/m].to_s
+  raise "Missing direct contact options" unless notice.include?("tel:+4593938735") && notice.include?("mailto:info@groenneled.dk")
+  raise "Form shown without Turnstile" if fallback.include?('method="post"')
+
+  ENV["TURNSTILE_SITE_KEY"] = "test-site-key"
   page = request.get("/kontakt-os/")
   raise "Contact form missing" unless page.body.include?('action="/kontakt-os/" method="post"') && page.body.include?('data-action="contact"')
-  %w[address city company].each do |field|
+  %w[phone address city company project_location project_link].each do |field|
     raise "Missing optional #{field} input" unless page.body.match?(/<input\b(?=[^>]*name="#{field}")(?![^>]*\brequired\b)[^>]*>/)
   end
+  %w[project_type project_size budget planned_start].each do |field|
+    raise "Missing optional #{field} select" unless page.body.match?(/<select\b(?=[^>]*name="#{field}")(?![^>]*\brequired\b)[^>]*>\s*<option value="">/)
+  end
+  raise "Missing optional description" unless page.body.match?(/<textarea\b(?=[^>]*name="project_description")(?![^>]*\brequired\b)[^>]*>/)
+  raise "Missing URL input" unless page.body.include?('name="project_link" type="url"')
 
-  body = URI.encode_www_form(params.merge("name" => '<script>alert(1)</script>'))
+  submission = params.merge(project).merge("name" => '<script>alert(1)</script>', "project_description" => "</textarea> & mere")
+  body = URI.encode_www_form(submission)
   RouteDelivery.failure = ContactDelivery::Invalid
   response = request.post("/kontakt-os/?sent=1", "CONTENT_TYPE" => "application/x-www-form-urlencoded", input: body)
   raise "Invalid submission should show an error" unless response.status == 422 && response.body.include?("Kontrollér felterne")
   raise "Form values must be escaped" unless response.body.include?("&lt;script&gt;") && !response.body.include?("<script>alert(1)</script>")
   %w[address city company].each { |field| raise "Missing preserved #{field}" unless response.body.include?(%(value="#{params[field]}")) }
+  %w[project_type project_size budget planned_start].each do |field|
+    raise "Missing selected #{field}" unless response.body.include?(%(value="#{project[field]}" selected))
+  end
+  raise "Missing project location" unless response.body.include?(%(value="#{project['project_location']}"))
+  raise "Description not escaped" unless response.body.include?("&lt;/textarea&gt; &amp; mere")
+  raise "Link not escaped" unless response.body.include?("https://example.com/plan?side=1&amp;vis=alle")
 
   RouteDelivery.failure = nil
   response = request.post("/kontakt-os/", "CONTENT_TYPE" => "application/x-www-form-urlencoded", input: body)
   raise "Successful submission should redirect" unless response.status == 303 && response["Location"].include?("sent=1")
   raise "Submission was not passed to delivery" unless RouteDelivery.received.first["email"] == params["email"]
+  project.each_key { |key| raise "Missing submitted #{key}" unless RouteDelivery.received.first[key] == submission[key] }
 
   RouteDelivery.failure = ContactDelivery::PartialDelivery
   response = request.post("/kontakt-os/", "CONTENT_TYPE" => "application/x-www-form-urlencoded", input: body)

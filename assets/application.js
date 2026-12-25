@@ -1,21 +1,21 @@
+import { createIcons, ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, KeyRound, Menu, X } from 'lucide';
+
+createIcons({ icons: { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, KeyRound, Menu, X }, attrs: { 'aria-hidden': 'true', 'stroke-width': 1.5 } });
 document.documentElement.classList.add('has-motion');
 
-const scrollProgress = document.querySelector('[data-scroll-progress]');
-
-if (scrollProgress) {
-  let scrollFrame = null;
-  const updateScrollProgress = () => {
-    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
-    scrollProgress.style.transform = `scaleX(${progress})`;
-    scrollFrame = null;
-  };
-  const scheduleScrollProgress = () => {
-    if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateScrollProgress);
-  };
-  window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
-  window.addEventListener('resize', scheduleScrollProgress);
-  updateScrollProgress();
+const galleryControls = document.querySelector('.villa-controls');
+if (galleryControls) {
+  const views = document.querySelectorAll('.villa-views img');
+  let current = 0;
+  galleryControls.hidden = false;
+  galleryControls.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => {
+      current = (current + Number(button.dataset.step) + views.length) % views.length;
+      views.forEach((view, index) => view.setAttribute('aria-hidden', String(current !== index)));
+      galleryControls.querySelector('[data-current]').textContent = String(current + 1).padStart(2, '0');
+      galleryControls.style.setProperty('--position', `${current * 100}%`);
+    });
+  });
 }
 
 const menuButton = document.querySelector('[data-menu-button]');
@@ -23,24 +23,25 @@ const menu = document.querySelector('[data-mobile-menu]');
 
 if (menuButton && menu) {
   const closeMenu = () => {
-    menu.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Åbn menu');
   };
 
   menuButton.addEventListener('click', () => {
-    const opening = menu.hidden;
-    menu.hidden = !opening;
+    const opening = menuButton.getAttribute('aria-expanded') === 'false';
     menuButton.setAttribute('aria-expanded', String(opening));
     menuButton.setAttribute('aria-label', opening ? 'Luk menu' : 'Åbn menu');
   });
 
-  menu.addEventListener('click', (event) => {
-    if (event.target.closest('a')) closeMenu();
+  document.addEventListener('click', (event) => {
+    if (!menuButton.contains(event.target)) closeMenu();
+  });
+  menu.closest('header').addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !menu.hidden) {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       closeMenu();
       menuButton.focus();
     }
@@ -203,18 +204,6 @@ if (detailNote) {
 }
 
 if (projectTabs.length && projectPanel) selectShowcase(projectTabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
-
-const beforeAfter = document.querySelector('[data-before-after]');
-const beforeAfterRange = document.querySelector('[data-before-after-range]');
-
-if (beforeAfter && beforeAfterRange) {
-  const updateComparison = () => {
-    beforeAfter.style.setProperty('--split', `${beforeAfterRange.value}%`);
-  };
-
-  beforeAfterRange.addEventListener('input', updateComparison);
-  updateComparison();
-}
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 

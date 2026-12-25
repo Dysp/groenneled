@@ -6,7 +6,8 @@ module SearchMetadata
   CVR = "44420163"
   PHONE = "+4593938735"
   EMAIL = "info@groenneled.dk"
-  HOME_DESCRIPTION = "Grønneled Tømrerentreprise i Brøndby udfører tømrerarbejde i Østsjælland og Nordsjælland. Vi bygger terrasser, lægger tag og står for totalrenovering."
+  HOME_SERVICE = "total-entrepriser-renoveringer"
+  HOME_DESCRIPTION = "Totalentreprise til private på Østsjælland og i Nordsjælland, herunder København. Grønneled står for større boligrenoveringer, ombygninger og tilbygninger."
   CONTACT_DESCRIPTION = "Kontakt #{COMPANY_NAME} i Brøndby på 93 93 87 35 eller #{EMAIL}. Få en uforpligtende snak om dit projekt."
 
   def canonical_url
@@ -17,15 +18,23 @@ module SearchMetadata
     "#{@page&.dig(:search_title) || @title} | #{COMPANY_NAME}"
   end
 
+  def preview_source
+    current_page?("/") ? SERVICE_PAGES.fetch(HOME_SERVICE) : @page
+  end
+
   def preview_image
-    SITE_URL + (@page ? @page[:image] : "/images/hero.png")
+    SITE_URL + (preview_source&.dig(:image) || "/images/hero.png")
+  end
+
+  def preview_image_alt
+    preview_source&.dig(:image_alt) || COMPANY_NAME
   end
 
   def structured_data
     business = {
       "@type" => "GeneralContractor", "@id" => "#{SITE_URL}/#business",
       name: COMPANY_NAME, url: "#{SITE_URL}/", logo: "#{SITE_URL}/images/groenneled-logo.png",
-      telephone: PHONE, email: EMAIL, areaServed: ["Østsjælland", "Nordsjælland"],
+      telephone: PHONE, email: EMAIL, areaServed: ["Østsjælland", "Nordsjælland", "København"],
       identifier: { "@type" => "PropertyValue", propertyID: "CVR", value: CVR }
     }
     provider = { "@id" => business["@id"] }

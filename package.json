@@ -2,13 +2,17 @@
   "name": "groenneled-website",
   "private": true,
   "scripts": {
+    "build:fonts": "mkdir -p public/fonts && cp node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2 node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-*.woff2 public/fonts/ && cp node_modules/@fontsource-variable/dm-sans/LICENSE public/fonts/dm-sans.LICENSE && cp node_modules/@fontsource-variable/newsreader/LICENSE public/fonts/newsreader.LICENSE",
     "build:css": "tailwindcss -i ./assets/application.css -o ./public/application.css --minify",
     "build:js": "esbuild assets/application.js --bundle --splitting --format=esm --outdir=public --entry-names=application --chunk-names=chunks/[name]-[hash] --minify",
-    "build": "npm run build:css && npm run build:js",
+    "build": "npm run build:fonts && npm run build:css && npm run build:js",
     "watch:css": "tailwindcss -i ./assets/application.css -o ./public/application.css --watch"
   },
   "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "esbuild": "^0.25.0",
+    "lucide": "^1.94.0",
     "tailwindcss": "^3.4.17"
   }
 }
