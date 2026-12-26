@@ -1,0 +1,49 @@
+  <section class="bg-forest text-white">
+    <div class="grid lg:grid-cols-2">
+      <div class="service-hero__copy">
+        <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:text-white">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page"><%= @page[:title] %></span></nav>
+        <p class="eyebrow mb-6"><%= @page[:eyebrow] %></p>
+        <h1 class="section-title max-w-[600px]"><%= @page[:heading] %></h1>
+        <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75"><%= @page[:intro] %></p>
+        <a href="/kontakt-os/" class="button button-light mt-9">Tal med os om dit projekt <i data-lucide="arrow-up-right"></i></a>
+        <% if @page[:showcases] %>
+          <div class="service-hero__tabs <%= 'sr-only' if @page[:showcases].one? %>" role="tablist" aria-label="Vælg fagområde">
+            <% @page[:showcases].each_with_index do |(key, label), index| %>
+              <button id="project-tab-<%= key %>" class="service-hero__tab<%= ' is-active' if index.zero? %>" type="button" role="tab" aria-selected="<%= index.zero? %>" aria-controls="project-feature" data-showcase="<%= key %>" <%= 'tabindex="-1"' unless index.zero? %>><%= label %></button>
+            <% end %>
+          </div>
+          <p class="mt-6 max-w-[480px] text-[11px] leading-relaxed text-white/65">Billederne er visuelle referencer. De er ikke dokumentation for et bestemt Grønneled-projekt.</p>
+        <% end %>
+      </div>
+      <% if @page[:showcases] %>
+        <% first_showcase = @page[:showcases].first.first %>
+        <% hero_image = first_showcase == 'gulv' ? '/images/gulv_ai.png' : @page[:image] %>
+        <div id="project-feature" class="project-feature__image w-full self-center" role="tabpanel" aria-labelledby="project-tab-<%= first_showcase %>" tabindex="0" data-detail-image>
+          <img src="<%= hero_image %>" srcset="<%= hero_image.delete_suffix('.png') %>.webp" fetchpriority="high" alt="<%= first_showcase == 'gulv' ? 'Visuel reference på et trægulv' : @page[:image_alt] %>" data-showcase-image>
+            <span class="project-feature__stamp">Visuel reference</span>
+            <% %w[one two three].each_with_index do |position, index| %>
+              <button class="detail-pin detail-pin--<%= position %>" type="button" aria-label="Vis detalje <%= index + 1 %>" aria-expanded="false" aria-controls="detail-note" data-detail-toggle><%= format('%02d', index + 1) %></button>
+            <% end %>
+            <div class="detail-note" id="detail-note" hidden>
+              <button type="button" class="detail-note__close" aria-label="Luk detalje" data-detail-close>×</button>
+              <span class="eyebrow" data-detail-title></span>
+              <p data-detail-text></p>
+            </div>
+            <% if @page[:hero_video] %>
+              <video class="service-hero-video" controls playsinline preload="none" poster="<%= @page[:image] %>" aria-label="Video fra et tømrerprojekt">
+                <source src="<%= @page[:hero_video] %>" type="video/mp4">
+              </video>
+            <% end %>
+        </div>
+      <% else %>
+        <div class="relative h-[320px] md:h-[420px] lg:h-full lg:min-h-[580px]">
+          <img src="<%= @page[:image] %>" srcset="<%= @page[:image].delete_suffix('.png') %>.webp" <%= @page[:build_story] ? 'loading="lazy"' : 'fetchpriority="high"' %> alt="<%= @page[:image_alt] %>" class="h-full min-h-[320px] w-full object-cover md:min-h-[420px] lg:min-h-[580px]">
+          <% if @page[:hero_video] %>
+            <video class="service-hero-video" controls playsinline preload="none" poster="<%= @page[:image] %>" aria-label="Video fra et tømrerprojekt">
+              <source src="<%= @page[:hero_video] %>" type="video/mp4">
+            </video>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>

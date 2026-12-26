@@ -143,8 +143,13 @@ raise "Homepage: expected six featured services" unless articles.size == 6
   check_illustration(link[/<img\b[^>]*>/], slug)
 end
 
+raise "Homepage: build story belongs on the totalentreprise page" if homepage.include?("data-build-story")
+total_body = responses.fetch(total_path)
+order = ["data-build-story", "service-content", "<h1", 'id="kontakt"'].map { |marker| total_body.index(marker) }
+raise "Totalentreprise: expected build story, text, hero, then contact" unless order.all? && order == order.sort
 feature = section(homepage, "totalentreprise")
-raise "Homepage: missing dedicated totalentreprise feature" unless feature.include?(%(src="#{sources.first}")) && feature.include?(%(href="#{total_path}")) && feature.include?("Én fast kontaktperson") && feature.include?("koordinerer fagene")
+raise "Homepage: workload should list every task in an ordered phase" unless feature.scan('class="workload__chip"').size == 20 && feature.scan('class="workload__lane"').size == 5
+raise "Homepage: missing dedicated totalentreprise feature" unless feature.include?(%(src="#{sources.first}")) && feature.include?(%(href="#{total_path}")) && feature.include?("samler vi hele byggeprocessen") && feature.include?("én samarbejdspartner") && feature.include?("Du skal fokusere på drømmen.")
 competencies = section(homepage, "ydelser")[%r{<nav\b[^>]*aria-label="Alle kompetencer".*?</nav>}m]
 links = navigation_links(competencies.to_s)
 expected = SERVICE_PAGES.map { |slug, page| ["/#{slug}/", page.fetch(:title)] }

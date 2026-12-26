@@ -62,18 +62,51 @@
     </div>
   </section>
 
-  <section id="totalentreprise" class="feature-band bg-forest text-white">
-    <img loading="lazy" src="/images/totaltentreprise_ai.webp" alt="Visualisering af en villa med en tilbygning i mursten">
-    <div class="feature-copy" data-reveal>
-      <p class="eyebrow">Totalentreprise</p>
-      <h2 class="section-title">Hvem holder styr på <em>det hele?</em></h2>
-      <p>Når køkkenet flytter, skal både gulv, el og vand følge med. Vi lægger en samlet plan og koordinerer fagene, så du altid ved, hvem du skal ringe til.</p>
-      <ul class="ruled-list">
-        <li>Én fast kontaktperson</li>
-        <li>Fælles tidsplan og aftalt økonomi</li>
-        <li>Løbende opfølgning og dokumentation</li>
-      </ul>
-      <a href="/total-entrepriser-renoveringer/" class="text-link">Mere om totalentreprise <i data-lucide="arrow-up-right"></i></a>
+  <section id="totalentreprise" class="workload bg-forest text-white" data-workload>
+    <img class="workload__backdrop" loading="lazy" src="/images/totaltentreprise_ai.webp" alt="">
+    <div class="wrap workload__inner">
+      <div class="workload__text">
+        <p class="eyebrow">Totalentreprise</p>
+        <h2 class="section-title">Mange brikker.<br><em>Én samlet plan.</em></h2>
+        <p>At bygge et hjem fra bunden indebærer et væld af beslutninger, praktiske opgaver og tekniske krav. Fra projektering, byggetilladelser, myndighedsdialog og jordbundsundersøgelser til kloakering, fundament, bærende konstruktioner, tag, isolering, el, VVS og ventilation. Dertil kommer energikrav, materialebestilling, affaldssortering, byggepladssikkerhed, koordinering af håndværkere, kvalitetskontrol, dokumentation og færdigmelding til kommunen.</p>
+      </div>
+
+      <div class="workload__stage" data-workload-stage>
+        <div class="workload__person">
+          <div class="workload__badge" aria-hidden="true">
+            <i data-lucide="siren" class="workload__icon workload__icon--stressed"></i>
+            <i data-lucide="handshake" class="workload__icon workload__icon--calm"></i>
+          </div>
+          <p class="workload__caption" aria-hidden="true"><span class="workload__caption--stressed">Dig, med det hele</span><span class="workload__caption--calm">Dig, med én samarbejdspartner</span></p>
+        </div>
+        <ol class="workload__lanes" aria-label="Opgaver i et nyt hjem, fordelt på faser">
+          <% [
+            ['Planlægning', ['Projektering', 'Byggetilladelser', 'Myndighedsdialog', 'Jordbundsundersøgelser', 'Energikrav']],
+            ['Råhus', ['Kloakering', 'Fundament', 'Bærende konstruktioner', 'Tag', 'Isolering']],
+            ['Installationer', ['El', 'VVS', 'Ventilation']],
+            ['Hele vejen', ['Materialebestilling', 'Koordinering af håndværkere', 'Byggepladssikkerhed', 'Affaldssortering']],
+            ['Aflevering', ['Kvalitetskontrol', 'Dokumentation', 'Færdigmelding til kommunen']]
+          ].each_with_index do |(phase, tasks), index| %>
+            <li class="workload__lane">
+              <h3><span><%= format('%02d', index + 1) %></span><%= phase %></h3>
+              <ul>
+                <% tasks.each do |task| %><li class="workload__chip"><%= task %></li><% end %>
+              </ul>
+            </li>
+          <% end %>
+        </ol>
+      </div>
+
+      <div class="workload__text">
+        <p>Heldigvis behøver du ikke selv at holde styr på alt dette. Som totalentreprenør samler vi hele byggeprocessen under ét tag og tager ansvar for både de store linjer og de små detaljer. Fra den første idé til det færdige hjem har du én samarbejdspartner, der sørger for, at alle brikker falder på plads.</p>
+        <p class="workload__promise"><strong>Du skal fokusere på drømmen.</strong> Vi tager os af resten.</p>
+        <ul class="ruled-list">
+          <li>Én fast kontaktperson</li>
+          <li>Fælles tidsplan og aftalt økonomi</li>
+          <li>Løbende opfølgning og dokumentation</li>
+        </ul>
+        <a href="/total-entrepriser-renoveringer/" class="text-link">Mere om totalentreprise <i data-lucide="arrow-up-right"></i></a>
+      </div>
     </div>
   </section>
 

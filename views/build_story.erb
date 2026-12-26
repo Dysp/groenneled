@@ -1,0 +1,46 @@
+<section id="fra-tegning-til-hus" class="build-story bg-forest text-white" aria-labelledby="build-story-title" data-build-story>
+  <div class="wrap build-story__stage">
+    <div class="build-story__copy">
+      <p class="eyebrow">Fra streg til hus</p>
+      <h2 id="build-story-title" class="section-title">Tegningen bliver <em>til virkelighed.</em></h2>
+      <ol class="build-story__steps">
+        <li data-build-step="0"><h3>Tegningen</h3><p>Rum, mål og konstruktion falder på plads på papiret, før arbejdet går i gang.</p></li>
+        <li data-build-step="0.3"><h3>Skelettet</h3><p>Stregerne bliver til træ. Nu kan du gå rundt i rummene og mærke størrelsen.</p></li>
+        <li data-build-step="0.65"><h3>Taget</h3><p>Spær for spær får huset sin form, og konstruktionen gøres klar til tagbelægningen.</p></li>
+        <li data-build-step="0.75"><h3>Huset lukkes</h3><p>Facade og vinduesåbninger tager form, og lyset finder sin plads i rummene.</p></li>
+      </ol>
+      <div class="build-story__progress" aria-hidden="true"></div>
+    </div>
+    <figure>
+      <div class="build-story__media">
+        <video controls muted playsinline preload="none" width="1280" height="720" poster="/images/fra-tegning-til-hus.webp" aria-label="Et træhus under opførelse, set fra luften: fra plan og skelet til tag og facade">
+          <source src="/videos/fra-tegning-til-hus.mp4" type="video/mp4">
+        </video>
+        <%# Stregerne er tegnet oven på videoens første billede og deler dens koordinater (1280 × 720). %>
+        <svg class="build-story__plan" viewBox="0 0 1280 720" aria-hidden="true">
+          <defs><pattern id="plan-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1.5"/></pattern></defs>
+          <g class="build-story__paper"><rect width="1280" height="720" fill="#20382e"/><rect width="1280" height="720" fill="url(#plan-grid)"/></g>
+          <g class="build-story__lines">
+            <% [
+              [0, 'M193 76H1110'], [0.05, 'M193 76L209 648'], [0.12, 'M209 645L1100 638'], [0.18, 'M1097 165L1100 638'],
+              [0.3, 'M215 445L1098 439'], [0.4, 'M755 175L757 636'], [0.46, 'M376 448V641'], [0.52, 'M653 445L655 638']
+            ].each do |start, path| %>
+              <path pathLength="1" d="<%= path %>" style="--start: <%= start %>"/>
+            <% end %>
+            <g class="build-story__dimensions">
+              <% [[0.6, 'M193 690H1100'], [0.6, 'M193 676V704'], [0.65, 'M757 676V704'], [0.7, 'M1100 676V704'], [0.6, 'M150 76V645'], [0.65, 'M136 76H164'], [0.68, 'M136 445H164'], [0.7, 'M136 645H164']].each do |start, path| %>
+                <path pathLength="1" d="<%= path %>" style="--start: <%= start %>"/>
+              <% end %>
+            </g>
+            <g class="build-story__rooms">
+              <% [[475, 265, 'Stue'], [926, 265, 'Køkken'], [292, 550, 'Entré'], [515, 550, 'Værelse'], [705, 550, 'Bad'], [926, 550, 'Værelse']].each do |x, y, room| %>
+                <text x="<%= x %>" y="<%= y %>"><%= room %></text>
+              <% end %>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Stemningsvideo fra en byggeplads. Den viser ikke et Grønneled-projekt, og plantegningen er en illustration.</figcaption>
+    </figure>
+  </div>
+</section>

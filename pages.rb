@@ -130,6 +130,7 @@ SERVICE_PAGES = {
     intro: "Mangler du et værelse, eller skal hele huset renoveres? Vi hjælper dig med at afklare, om en ny planløsning er nok, eller om der skal en tilbygning til. Vi arbejder på Østsjælland og i Nordsjælland, herunder København.",
     image: "/images/totaltentreprise_ai.png",
     image_alt: "Illustration af et moderne hus med tilbygning og træterrasse",
+    build_story: true,
     sections: [
       {
         title: "Hvad omfatter en totalentreprise?",

@@ -1,6 +1,6 @@
-import { createIcons, ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, KeyRound, Menu, X } from 'lucide';
+import { createIcons, ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, Handshake, KeyRound, Menu, Siren, X } from 'lucide';
 
-createIcons({ icons: { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, KeyRound, Menu, X }, attrs: { 'aria-hidden': 'true', 'stroke-width': 1.5 } });
+createIcons({ icons: { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, ClipboardList, Hammer, Handshake, KeyRound, Menu, Siren, X }, attrs: { 'aria-hidden': 'true', 'stroke-width': 1.5 } });
 document.documentElement.classList.add('has-motion');
 
 const galleryControls = document.querySelector('.villa-controls');
@@ -204,6 +204,99 @@ if (detailNote) {
 }
 
 if (projectTabs.length && projectPanel) selectShowcase(projectTabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
+
+const buildStory = document.querySelector('[data-build-story]');
+
+if (buildStory && !navigator.connection?.saveData && window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 30rem)').matches) {
+  const video = buildStory.querySelector('video');
+  const steps = Array.from(buildStory.querySelectorAll('[data-build-step]'));
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  let time = 0;
+  let frame = 0;
+
+  const render = () => {
+    frame = 0;
+    const { top, height } = buildStory.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    const progress = clamp(-top / (height - viewport));
+    const lead = viewport * 0.5;
+    const target = clamp((progress - 0.4) / 0.55) * Math.max(0, (video.duration || 0) - 0.05);
+    time += (target - time) * 0.2;
+    if (Math.abs(target - time) < 0.01) time = target;
+
+    buildStory.style.setProperty('--draw', clamp((lead - top) / (lead + (height - viewport) * 0.2)));
+    buildStory.style.setProperty('--paper', 1 - clamp((progress - 0.24) / 0.1));
+    buildStory.style.setProperty('--lines', 1 - clamp((progress - 0.35) / 0.06));
+    buildStory.style.setProperty('--progress', progress);
+    const active = steps.filter((step) => progress >= Number(step.dataset.buildStep)).pop();
+    steps.forEach((step) => step.classList.toggle('is-active', step === active));
+
+    const stale = Math.abs(video.currentTime - time) > 0.02;
+    if (stale && !video.seeking && video.readyState) video.currentTime = time;
+    if (time !== target) schedule();
+  };
+  const schedule = () => {
+    frame ||= requestAnimationFrame(render);
+  };
+
+  buildStory.classList.add('is-scrubbed');
+  video.controls = false;
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    video.preload = 'auto';
+    video.load();
+  }, { rootMargin: '100% 0px' }).observe(buildStory);
+  ['loadedmetadata', 'seeked'].forEach((event) => video.addEventListener(event, schedule));
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  render();
+}
+
+const workload = document.querySelector('[data-workload]');
+
+if (workload && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const stage = workload.querySelector('[data-workload-stage]');
+  const face = workload.querySelector('.workload__badge');
+  const chips = Array.from(workload.querySelectorAll('.workload__chip'));
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  let frame = 0;
+
+  const render = () => {
+    frame = 0;
+    const { top, height } = stage.getBoundingClientRect();
+    const start = window.innerHeight * 0.4;
+    workload.style.setProperty('--chaos', clamp((top + height / 2 - start) / start).toFixed(3));
+  };
+  const schedule = () => {
+    frame ||= requestAnimationFrame(render);
+  };
+
+  // Each task flies from its ordered place to a scattered spot around the person.
+  const scatter = () => {
+    workload.style.setProperty('--chaos', 0);
+    const area = stage.getBoundingClientRect();
+    const person = face.getBoundingClientRect();
+    const centerX = person.left - area.left + person.width / 2;
+    const centerY = person.top - area.top + person.height / 2;
+    chips.forEach((chip, index) => {
+      const box = chip.getBoundingClientRect();
+      const angle = index * 2.39996;
+      const reach = 0.55 + ((index * 37) % 10) / 22;
+      const x = clamp(centerX + Math.cos(angle) * reach * area.width * 0.46 - box.width / 2, 8, area.width - box.width - 8);
+      const y = clamp(centerY + Math.sin(angle) * reach * area.height * 0.5 - box.height / 2, 8, area.height - box.height - 8);
+      chip.style.setProperty('--dx', x - (box.left - area.left));
+      chip.style.setProperty('--dy', y - (box.top - area.top));
+      chip.style.setProperty('--r', ((index * 53) % 31) - 15);
+    });
+    render();
+  };
+
+  new ResizeObserver(scatter).observe(stage);
+  document.fonts?.ready.then(scatter);
+  window.addEventListener('scroll', schedule, { passive: true });
+  scatter();
+}
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 
