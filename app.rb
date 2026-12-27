@@ -15,6 +15,12 @@ class App < Sinatra::Base
       SERVICE_PAGES
     end
 
+    def customer_pages = CUSTOMER_PAGES
+
+    def webp_path(image)
+      image.sub(/\.(?:png|jpe?g)\z/, ".webp")
+    end
+
     def current_page?(path)
       request.path_info.delete_suffix("/") == path.delete_suffix("/")
     end
@@ -39,7 +45,7 @@ class App < Sinatra::Base
 
   get "/sitemap.xml" do
     content_type "application/xml"
-    paths = ["/", *service_pages.keys.map { |slug| "/#{slug}/" }, "/kontakt-os/", "/cookie-politik/"]
+    paths = ["/", *service_pages.merge(customer_pages).keys.map { |slug| "/#{slug}/" }, "/kontakt-os/", "/cookie-politik/"]
     urls = paths.map { |path| "  <url><loc>#{h(SITE_URL + path)}</loc></url>" }
     <<~XML
       <?xml version="1.0" encoding="UTF-8"?>
@@ -55,14 +61,21 @@ class App < Sinatra::Base
       page = service_pages.fetch(slug)
       "- [#{page[:title]}](#{SITE_URL}/#{slug}/): #{page[:description]}"
     end
+    customers = customer_pages.map do |slug, page|
+      "- [#{page[:title]}](#{SITE_URL}/#{slug}/): #{page[:description]}"
+    end
     <<~TEXT
       # #{COMPANY_NAME}
 
       > #{HOME_DESCRIPTION}
 
-      ## Ydelser til private boligejere
+      ## Ydelser
 
       #{services.join("\n")}
+
+      ## Erhverv og det offentlige
+
+      #{customers.join("\n")}
 
       ## Virksomhed og kontakt
 
@@ -73,12 +86,12 @@ class App < Sinatra::Base
   end
 
   get "/" do
-    @title = "Totalentreprise til private på Østsjælland og i Nordsjælland"
+    @title = "Totalentreprise og tømrer i København og Nordsjælland"
     @description = HOME_DESCRIPTION
     erb :index
   end
 
-  SERVICE_PAGES.each do |slug, page|
+  SERVICE_PAGES.merge(CUSTOMER_PAGES).each do |slug, page|
     get %r{/#{slug}/?} do
       @page = page
       @title = page[:title]

@@ -2,12 +2,12 @@
       <div class="max-w-[760px]">
         <% @page[:sections].each_with_index do |section, index| %>
           <section class="service-section" aria-labelledby="section-<%= index %>">
-            <h2 id="section-<%= index %>" class="font-display text-[28px] font-medium leading-tight md:text-[36px]"><%= section[:title] %></h2>
+            <h2 id="section-<%= index %>" class="font-display text-[28px] font-normal leading-tight md:text-[36px]"><%= section[:title] %></h2>
             <% section[:paragraphs].each do |paragraph| %>
               <p class="mt-5 text-[16px] leading-[1.9] text-muted"><%= paragraph %></p>
             <% end %>
             <% if section[:image] %>
-              <img src="<%= section[:image] %>" srcset="<%= section[:image].delete_suffix('.png') %>.webp" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
+              <img src="<%= section[:image] %>" srcset="<%= webp_path(section[:image]) %>" alt="<%= section[:image_alt] %>" class="mt-7 w-full" loading="lazy">
             <% end %>
             <% if section[:points] %>
               <dl class="mt-7 grid gap-6 border-l-2 border-rule pl-6">
@@ -23,9 +23,15 @@
         <% end %>
       </div>
       <aside aria-label="Vores ydelser">
-        <p class="eyebrow mb-5">Kompetencer</p>
-        <nav class="flex flex-col border-t border-rule text-[13px]">
+        <p class="eyebrow mb-5">Ydelser</p>
+        <nav aria-label="Ydelser" class="flex flex-col border-t border-rule text-[13px]">
           <% service_pages.each do |slug, page| %>
+            <a class="nav-link border-b border-rule py-4" href="/<%= slug %>/" <%= 'aria-current="page"' if current_page?("/#{slug}/") %>><%= page[:title] %></a>
+          <% end %>
+        </nav>
+        <p class="eyebrow mb-5 mt-10">Erhverv &amp; offentlig</p>
+        <nav aria-label="Erhverv og offentlig" class="flex flex-col border-t border-rule text-[13px]">
+          <% customer_pages.each do |slug, page| %>
             <a class="nav-link border-b border-rule py-4" href="/<%= slug %>/" <%= 'aria-current="page"' if current_page?("/#{slug}/") %>><%= page[:title] %></a>
           <% end %>
         </nav>

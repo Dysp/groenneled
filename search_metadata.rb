@@ -7,7 +7,7 @@ module SearchMetadata
   PHONE = "+4593938735"
   EMAIL = "info@groenneled.dk"
   HOME_SERVICE = "total-entrepriser-renoveringer"
-  HOME_DESCRIPTION = "Totalentreprise til private på Østsjælland og i Nordsjælland, herunder København. Grønneled står for større boligrenoveringer, ombygninger og tilbygninger."
+  HOME_DESCRIPTION = "Tømrer og totalentreprenør på Østsjælland og i Nordsjælland. Grønneled renoverer, bygger om og bygger til for private, virksomheder og det offentlige."
   CONTACT_DESCRIPTION = "Kontakt #{COMPANY_NAME} i Brøndby på 93 93 87 35 eller #{EMAIL}. Få en uforpligtende snak om dit projekt."
 
   def canonical_url
@@ -15,7 +15,7 @@ module SearchMetadata
   end
 
   def page_title
-    "#{@page&.dig(:search_title) || @title} | #{COMPANY_NAME}"
+    "#{@page&.dig(:search_title) || @title} | Grønneled"
   end
 
   def preview_source

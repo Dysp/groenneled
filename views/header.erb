@@ -8,12 +8,13 @@
       <i data-lucide="menu"></i><i data-lucide="x"></i>
     </button>
     <nav id="mobile-menu" data-mobile-menu aria-label="Hovedmenu">
+      <a href="/#ydelser">Ydelser</a>
       <a href="/total-entrepriser-renoveringer/" <%= 'aria-current="page"' if current_page?('/total-entrepriser-renoveringer/') %>>Totalentreprise</a>
-      <a href="/#projekter">Projekter</a>
-      <a href="/#ydelser">Kompetencer</a>
+      <a href="/erhverv/" <%= 'aria-current="page"' if current_page?('/erhverv/') %>>Erhverv</a>
+      <a href="/offentlig/" <%= 'aria-current="page"' if current_page?('/offentlig/') %>>Offentlig</a>
       <a href="/#om-os">Om os</a>
       <a href="/kontakt-os/" <%= 'aria-current="page"' if current_page?('/kontakt-os/') %>>Kontakt</a>
     </nav>
-    <a class="button button-dark header-action" href="/kontakt-os/#kontaktformular">Tal med os om dit projekt <i data-lucide="arrow-up-right"></i></a>
+    <a class="button button-dark header-action" href="/kontakt-os/#kontaktformular">Tal med os <i data-lucide="arrow-up-right"></i></a>
   </div>
 </header>
