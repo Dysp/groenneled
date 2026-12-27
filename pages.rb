@@ -2,7 +2,7 @@ SERVICE_PAGES = {
   "terrasse-tilbygning" => {
     title: "Terrasse & tilbygning",
     description: "Terrasser og tilbygninger tilpasset dit hjem. Grønneled hjælper med materialevalg, planlægning og kvalitetshåndværk.",
-    eyebrow: "Uderum & mere plads",
+    eyebrow: "Terrasser og tilbygninger",
     heading: "Mere plads til livet.",
     intro: "En terrasse til de lange sommeraftener eller ekstra kvadratmeter til hverdagen. Vi bygger uderum og tilbygninger med omtanke for dit hjem, dine ønsker og det gode håndværk.",
     image: "/images/terasse_ai.png",
@@ -24,7 +24,7 @@ SERVICE_PAGES = {
       },
       {
         title: "En tryg proces fra første idé",
-        paragraphs: ["Du får en grundig gennemgang af projektet, et tydeligt prisoverslag og løbende dialog. Vi har erfaring med både små og store opgaver og lægger vægt på at overholde aftaler og levere et resultat, du bliver glad for."]
+        paragraphs: ["Du får en grundig gennemgang af projektet, et tydeligt prisoverslag og løbende dialog. Vi lægger vægt på at overholde aftaler og levere et resultat, du bliver glad for."]
       }
     ]
   },
@@ -32,7 +32,7 @@ SERVICE_PAGES = {
     title: "Gulv & loft",
     search_title: "Gulvlægning og montering af lofter",
     description: "Nye gulve og lofter til din bolig. Få rådgivning om træ, laminat, parket, gipslofter og akustik hos Grønneled.",
-    eyebrow: "Rammerne om hverdagen",
+    eyebrow: "Gulvlægning og lofter",
     heading: "Et nyt rum begynder med rammerne.",
     intro: "Skal du lægge stue og køkken sammen eller renovere et helt hus? Vi hjælper dig med at vælge gulve og lofter, der passer til rummenes brug og akustik.",
     image: "/images/loft_ai.png",
@@ -66,7 +66,7 @@ SERVICE_PAGES = {
     title: "Køkken",
     search_title: "Køkkenmontering og renovering",
     description: "Opsætning af nye køkkener og renovering af eksisterende. Grønneled hjælper med skabe, fronter, bordplader og funktionel indretning.",
-    eyebrow: "Hjemmets hjerte",
+    eyebrow: "Køkkenmontering og renovering",
     heading: "Et køkken til din hverdag.",
     intro: "Køkkenet er mere end et sted at lave mad. Det er her, vi mødes. Vi monterer nye køkkener og giver eksisterende køkkener nyt liv med faglighed, erfaring og sans for detaljen.",
     image: "/images/kokken_ai.png",
@@ -83,16 +83,16 @@ SERVICE_PAGES = {
       },
       {
         title: "God rådgivning. Grundigt håndværk.",
-        paragraphs: ["Vi tager os tid til at forstå, hvordan du bruger dit køkken. Med erfaring i både nye køkkener og renovering hjælper vi dig frem til en funktionel løsning, hvor materialer, montering og finish hænger sammen.", "Uanset om du ønsker en mindre opdatering eller en fuld forvandling, starter vi gerne med en uforpligtende snak om mulighederne."]
+        paragraphs: ["Vi tager os tid til at forstå, hvordan du bruger dit køkken. Med erfaring i både nye køkkener og renovering hjælper vi dig frem til en funktionel løsning, hvor materialer, montering og finish hænger sammen.", "Vi starter gerne med en uforpligtende snak om mulighederne."]
       }
     ]
   },
   "tag" => {
     title: "Tag & tagrenovering",
-    description: "Nyt tag og tagrenovering til skure, garager, boliger og større ejendomme. Grønneled rådgiver om materialer, reparation og vedligeholdelse.",
-    eyebrow: "Tryghed over hovedet",
+    description: "Nyt tag og tagrenovering til boliger og større ejendomme. Grønneled rådgiver om materialer, reparation og vedligeholdelse.",
+    eyebrow: "Nyt tag og tagrenovering",
     heading: "Et godt tag holder hjemmet trygt.",
-    intro: "Fra det lille skur til den store boligejendom. Vi bygger nye tage og renoverer eksisterende med fokus på holdbarhed, sikkerhed og løsninger, der passer til det danske vejr.",
+    intro: "Fra parcelhuset til den store boligejendom. Vi bygger nye tage og renoverer eksisterende med fokus på holdbarhed, sikkerhed og løsninger, der passer til det danske vejr.",
     image: "/images/tag_ai.png",
     image_alt: "Illustration af en tagkonstruktion under opførelse",
     showcases: [["tag", "Tag"]],
@@ -102,7 +102,7 @@ SERVICE_PAGES = {
         paragraphs: ["Et nyt tag skal både beskytte ejendommen og passe til dens udtryk. Vi hjælper med materialevalg, planlægning og udførelse til både klassiske og moderne bygninger."],
         points: [
           ["Tegl", "Et klassisk tagmateriale med lang levetid."],
-          ["Beton", "En robust og økonomisk mulighed til små og store ejendomme."],
+          ["Beton", "En robust og økonomisk mulighed til både huse og større ejendomme."],
           ["Skifer", "Et eksklusivt, vejrbestandigt materiale til både nye og ældre huse."],
           ["Tagpap", "En løsning til blandt andet flade tage, skure og garager."]
         ]
@@ -113,7 +113,7 @@ SERVICE_PAGES = {
       },
       {
         title: "Erfaring og sikkerhed hele vejen",
-        paragraphs: ["Vores erfarne tømrere arbejder med både nybyggeri og renovering. En grundig gennemgang og en tydelig plan danner rammen om arbejdet, uanset om opgaven gælder en garage, et privat hjem eller en større boligejendom."]
+        paragraphs: ["Vores erfarne tømrere arbejder med både nybyggeri og renovering. En grundig gennemgang og en tydelig plan danner rammen om arbejdet, uanset om opgaven gælder et privat hjem eller en større boligejendom."]
       },
       {
         title: "Klar pris og tæt dialog",
@@ -150,8 +150,8 @@ SERVICE_PAGES = {
     title: "Andet tømrerarbejde",
     search_title: "Skure, overdækninger og specialopgaver",
     description: "Skure, overdækninger og specialtilpasset tømrerarbejde. Grønneled hjælper med at føre dine idéer ud i livet.",
-    eyebrow: "Dine egne idéer",
-    heading: "Plads til projekter i alle størrelser.",
+    eyebrow: "Skure, overdækninger og specialopgaver",
+    heading: "Plads til dine egne idéer.",
     intro: "Et nyt skur, en overdækning eller en løsning tilpasset netop dit hjem. Vi hjælper med tømreropgaver, der tager udgangspunkt i dine idéer og behov.",
     image: "/images/other_ai.png",
     image_alt: "Illustration af en overdækket terrasse og et skur i haven",
@@ -162,7 +162,81 @@ SERVICE_PAGES = {
       },
       {
         title: "Fra idé til færdigt håndværk",
-        paragraphs: ["Alle projekter begynder med en samtale om dine ønsker, behov og budget. Vi rådgiver om løsningen og lægger vægt på tydelige aftaler og grundigt håndværk, uanset opgavens størrelse."]
+        paragraphs: ["Alle projekter begynder med en samtale om dine ønsker, behov og budget. Vi rådgiver om løsningen og lægger vægt på tydelige aftaler og grundigt håndværk."]
+      }
+    ]
+  }
+}.freeze
+
+CUSTOMER_PAGES = {
+  "erhverv" => {
+    title: "Erhverv",
+    search_title: "Tømrer til erhverv: kontor, butik og ejendom",
+    description: "Tømrer og entreprenør til erhverv på Østsjælland og i Nordsjælland. Ombygning af kontorer, butikker og ejendomme i total- eller fagentreprise.",
+    eyebrow: "Tømrer til erhverv",
+    heading: "Byggeri, der passer til jeres drift.",
+    intro: "Skal kontoret indrettes på en ny måde, butikken bygges om eller ejendommen renoveres? Vi planlægger arbejdet, så jeres medarbejdere, kunder og lejere bliver forstyrret mindst muligt.",
+    image: "/images/renovering.jpg",
+    image_alt: "En tømrer fra Grønneled skærer en plade til med en dyksav",
+    own_photo: true,
+    sections: [
+      {
+        title: "Kontorer, butikker og ejendomme",
+        paragraphs: ["Vi hjælper virksomheder, butiksejere og ejendomsejere med ombygning, renovering og vedligehold. Opgaven kan være en enkelt etage, et butikslokale eller en hel ejendom."],
+        points: [
+          ["Kontorer", "Skillevægge, døre, gulve og akustiklofter, når lokalerne skal bruges på en ny måde."],
+          ["Butikker", "Ombygning af butikslokaler med gulve, lofter og specialtilpassede løsninger i træ."],
+          ["Ejendomme", "Renovering af lejemål, tagarbejde og vedligehold for ejere og administratorer."]
+        ]
+      },
+      {
+        title: "Arbejdet planlægges efter jeres hverdag",
+        paragraphs: ["Før vi går i gang, gennemgår vi adgangsforhold, støj, støv og de tidspunkter, hvor lokalerne skal være i brug. Arbejdet kan deles op i etaper, så I kan blive i en del af lokalerne.", "Vi kan også arbejde uden for åbningstid, når opgaven kræver det. Det aftaler vi på forhånd, så både tidsplan og pris er kendt."]
+      },
+      {
+        title: "Totalentreprise eller fagentreprise",
+        paragraphs: ["I vælger selv, hvor stor en del af byggeriet vi skal have ansvaret for."],
+        points: [
+          ["Totalentreprise", "Én aftale om både projektering og udførelse. Vi koordinerer rådgivere og håndværkere, og aftalen indgås efter ABT 18."],
+          ["Fagentreprise", "Vi udfører tømrerarbejdet som en del af et større byggeri, enten direkte for bygherren eller for en anden entreprenør. Her bruger vi AB 18."]
+        ]
+      },
+      {
+        title: "Det hjælper os med at give et præcist tilbud",
+        paragraphs: ["Send gerne adresse, omtrentligt areal, tegninger og ønsket byggestart. Fortæl også, om lokalerne er i brug, og hvornår vi kan komme til. Mangler I noget af det, begynder vi med en gennemgang på stedet."]
+      }
+    ]
+  },
+  "offentlig" => {
+    title: "Offentlig",
+    search_title: "Tømrer til kommuner og offentlige institutioner",
+    description: "Renovering, ombygning og tagarbejde for kommuner og offentlige institutioner på Østsjælland og i Nordsjælland. Aftaler efter AB 18 og ABT 18.",
+    eyebrow: "Tømrer til det offentlige",
+    heading: "Bygninger, der skal fungere hver dag.",
+    intro: "Skoler, daginstitutioner og kommunale bygninger skal ofte kunne bruges, mens der bygges. Vi hjælper offentlige bygherrer med renovering, ombygning og vedligehold, der er planlagt efter hverdagen i bygningen.",
+    image: "/images/tag.png",
+    image_alt: "Tagrenovering med nye lægter og røde tegl på en bygning med stillads",
+    sections: [
+      {
+        title: "Renovering og vedligehold af offentlige bygninger",
+        paragraphs: ["Vi hjælper kommuner og institutioner med tømrerarbejde og med større opgaver, hvor flere fag skal koordineres."],
+        points: [
+          ["Tag og klimaskærm", "Tagrenovering, reparationer og inddækning, der beskytter bygningen mod vejret."],
+          ["Indvendig ombygning", "Skillevægge, døre, gulve og akustiklofter til undervisning, institutioner og kontorer."],
+          ["Udearealer", "Overdækninger, skure og andre konstruktioner i træ."]
+        ]
+      },
+      {
+        title: "Når bygningen er i brug, mens vi arbejder",
+        paragraphs: ["Børn, borgere og medarbejdere skal kunne færdes trygt. Derfor aftaler vi adgangsveje, afspærring, leverancer og støjende arbejde med jer, før byggepladsen bliver etableret.", "Arbejdet kan deles op i etaper eller lægges uden for åbningstid, for eksempel i ferier og weekender."]
+      },
+      {
+        title: "Klare aftaler efter AB 18 og ABT 18",
+        paragraphs: ["Vi bruger AB 18, når vi udfører et projekt, som I eller jeres rådgiver har projekteret. Skal vi stå for både projektering og udførelse, bruger vi ABT 18.", "I får én fast kontaktperson, en fælles tidsplan og løbende opfølgning. Ved afleveringen får I den aftalte dokumentation for det udførte arbejde."]
+      },
+      {
+        title: "Tag fat i os tidligt",
+        paragraphs: ["Send gerne en kort beskrivelse af bygningen, opgaven og den periode, arbejdet skal udføres i. Så kan vi tale om omfang, etaper og adgangsforhold, før planen lægges fast."]
       }
     ]
   }

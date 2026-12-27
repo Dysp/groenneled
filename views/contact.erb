@@ -3,9 +3,9 @@
     <div class="wrap py-16 md:py-24">
       <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:text-white">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page">Kontakt</span></nav>
       <p class="eyebrow mb-6">Kontakt os</p>
-      <h1 class="section-title">Skal du renovere<br>
-        <em>eller bygge til?</em></h1>
-      <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Overvejer du en større renovering eller en tilbygning til dit hus? Ring eller skriv, og fortæl os, hvad du gerne vil ændre i dit hjem.</p>
+      <h1 class="section-title">Hvad skal vi<br>
+        <em>bygge sammen?</em></h1>
+      <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Gælder det dit hjem, jeres erhvervslokaler eller en offentlig bygning? Ring eller skriv, og fortæl os, hvad der skal ændres.</p>
     </div>
   </section>
   <section id="kontaktformular" class="wrap py-20 md:py-28" aria-labelledby="form-heading">
@@ -33,7 +33,7 @@
               </div>
               <div class="contact-form__row">
                 <div><label for="contact-phone"><svg class="contact-icon" aria-hidden="true"><use href="#icon-phone"></use></svg>Telefon <span>(valgfrit)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" value="<%= h(values['phone']) %>"></div>
-                <div><label for="contact-city"><svg class="contact-icon" aria-hidden="true"><use href="#icon-location"></use></svg>By <span>(valgfrit)</span></label><input id="contact-city" name="city" type="text" autocomplete="address-level2" maxlength="100" value="<%= h(values['city']) %>"></div>
+                <div><label for="contact-company">Virksomhed eller institution <span>(valgfrit)</span></label><input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="150" value="<%= h(values['company']) %>"></div>
               </div>
               <% ContactDelivery::PROJECT_OPTIONS.each_slice(2) do |row| %>
                 <div class="contact-form__row">
@@ -51,17 +51,17 @@
                 </div>
               <% end %>
               <div>
-                <label for="contact-message">Hvad vil du gerne ændre i din bolig?</label>
-                <textarea id="contact-message" name="message" rows="6" maxlength="5000" required placeholder="Fx en ny førstesal med to værelser og et bad"><%= h(values['message']) %></textarea>
+                <label for="contact-message">Hvad kan vi hjælpe med?</label>
+                <textarea id="contact-message" name="message" rows="6" maxlength="5000" required placeholder="Fx en tilbygning til huset eller ombygning af et kontor"><%= h(values['message']) %></textarea>
               </div>
               <details class="project-extras"<%= ' open' if @values %>>
                 <summary>Flere oplysninger om projektet (valgfrit)</summary>
                 <div class="contact-form__row">
-                  <div><label for="contact-company">Virksomhedsnavn</label><input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="150" value="<%= h(values['company']) %>"></div>
                   <div><label for="contact-address">Adresse</label><input id="contact-address" name="address" type="text" autocomplete="street-address" maxlength="200" value="<%= h(values['address']) %>"></div>
+                  <div><label for="contact-city"><svg class="contact-icon" aria-hidden="true"><use href="#icon-location"></use></svg>By <span>(valgfrit)</span></label><input id="contact-city" name="city" type="text" autocomplete="address-level2" maxlength="100" value="<%= h(values['city']) %>"></div>
                 </div>
                 <div>
-                  <label for="contact-project-location">Hvor ligger boligen, hvis det er en anden adresse?</label>
+                  <label for="contact-project-location">Hvor ligger ejendommen, hvis det er en anden adresse?</label>
                   <input id="contact-project-location" name="project_location" type="text" maxlength="<%= ContactDelivery::LIMITS['project_location'] %>" placeholder="By eller postnummer" value="<%= h(values['project_location']) %>">
                 </div>
                 <div>
@@ -103,7 +103,7 @@
   </section>
   <section>
     <div class="wrap grid gap-6 py-12 md:grid-cols-2 md:items-center md:py-16">
-      <h2 class="font-display text-[32px] font-medium leading-tight">Fra den første idé<br>
+      <h2 class="section-title">Fra den første idé<br>
         til den sidste detalje.</h2>
       <div>
         <p class="max-w-[470px] text-[15px] leading-[1.9] text-muted">Er du stadig ved at finde ud af, hvad dit projekt skal rumme? Se, hvad vi kan hjælpe med, og lad dig inspirere.</p>

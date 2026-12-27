@@ -3,17 +3,20 @@
     <div class="villa-views">
       <% %w[total-entrepriser-renoveringer kokken terrasse-tilbygning].each_with_index do |slug, index| %>
         <% page = service_pages.fetch(slug) %>
-        <img src="<%= page[:image].delete_suffix('.png') %>.webp" alt="<%= h(page[:image_alt]) %>" aria-hidden="<%= index != 0 %>" fetchpriority="<%= index.zero? ? 'high' : 'low' %>">
+        <img src="<%= webp_path(page[:image]) %>" alt="<%= h(page[:image_alt]) %>" aria-hidden="<%= index != 0 %>" fetchpriority="<%= index.zero? ? 'high' : 'low' %>">
       <% end %>
     </div>
     <div class="wrap villa-content">
       <div class="villa-copy">
-        <p class="eyebrow">Totalentreprise &amp; renovering</p>
-        <h1>Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
-        <p class="villa-intro">Vi renoverer, bygger om og bygger til for private boligejere i København og Nordsjælland. Med én fast kontaktperson fra start til slut.</p>
+        <p class="villa-brand">
+          <i class="villa-brand__mark" aria-hidden="true"></i>
+          <span>Grønneled<small>Tømrerentreprise</small></span>
+        </p>
+        <h1><span class="sr-only">Tømrer &amp; totalentreprise</span> Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
+        <p class="villa-intro">Vi renoverer, bygger om og bygger til for private boligejere i København og Nordsjælland. Vi bygger også for virksomheder og det offentlige.</p>
         <div class="villa-actions">
           <a href="/kontakt-os/" class="button button-light">Fortæl om dit projekt <i data-lucide="arrow-up-right"></i></a>
-          <a href="#projekter" class="text-link">Se projekter <i data-lucide="arrow-down"></i></a>
+          <a href="#ydelser" class="text-link">Se vores ydelser <i data-lucide="arrow-down"></i></a>
         </div>
       </div>
       <div class="villa-controls" hidden>
@@ -24,36 +27,30 @@
     </div>
   </section>
 
-  <section aria-label="Vores tilgang" class="border-b border-rule bg-mist">
-    <ul class="wrap grid gap-3 py-5 text-sm font-semibold text-forest md:grid-cols-3 md:py-6">
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> Erfaring med små og store projekter</li>
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> Kvalitet i hver eneste detalje</li>
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> En personlig og tryg proces</li>
-    </ul>
-  </section>
+  <%= erb :approach %>
 
-  <section id="projekter" class="wrap section-space">
+  <section id="ydelser" class="wrap section-space">
     <div class="mb-9 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between" data-reveal>
       <div>
         <p class="eyebrow mb-5">Det vi laver</p>
         <h2 class="section-title">Plads til dine idéer.<br><em>Hænderne til at bygge dem.</em></h2>
       </div>
-      <p class="max-w-[21rem] text-muted">Store planer eller små forbedringer? Vi hjælper dig godt i mål med solidt håndværk og løsninger, der passer til dig.</p>
+      <p class="max-w-[21rem] text-muted">Skal huset renoveres, bygges om eller have flere kvadratmeter? Vi samler fagene og finder løsninger, der passer til dig.</p>
     </div>
     <p class="mb-5 text-sm text-muted">Billederne er visualiseringer, ikke fotos af udførte Grønneled-projekter.</p>
     <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       <% [
+        ['total-entrepriser-renoveringer', 'Totalentreprise & renovering', 'Fra idé til færdigt projekt', 'Én kontaktperson og samlet styring af dit bygge- eller renoveringsprojekt.'],
         ['terrasse-tilbygning', 'Terrasse & tilbygning', 'Uderum & mere plads', 'Nye rum inde og ude, skabt til livet og tilpasset dit hjem.'],
         ['gulv-loft', 'Gulv & loft', 'Rammerne om hverdagen', 'Fra smukke gulve til loftsløsninger med sans for funktion og finish.'],
         ['kokken', 'Køkken', 'Hjemmets hjerte', 'Nyt køkken eller en kærlig opdatering af det, du allerede har.'],
         ['tag', 'Tag & tagrenovering', 'Tryghed over hovedet', 'Nyt tag og tagrenovering med omtanke for husets udtryk og holdbarhed.'],
-        ['total-entrepriser-renoveringer', 'Totalentreprise & renovering', 'Fra idé til færdigt projekt', 'Én kontaktperson og samlet styring af dit bygge- eller renoveringsprojekt.'],
         ['andet', 'Andet', 'Dine egne idéer', 'Et nyt skur eller en specialtilpasset løsning? Vi hjælper med at føre dine idéer ud i livet.']
-      ].each_with_index do |(slug, title, category, description), index| %>
+      ].each do |slug, title, category, description| %>
         <% page = service_pages.fetch(slug) %>
-        <article<%= ' class="lg:mt-10"' if index.odd? %> data-reveal>
+        <article data-reveal>
           <a class="block" href="/<%= slug %>/">
-            <div class="image-reveal"><img loading="lazy" src="<%= page[:image].delete_suffix('.png') %>.webp" alt="<%= h(page[:image_alt]) %>"></div>
+            <div class="image-reveal"><img loading="lazy" src="<%= webp_path(page[:image]) %>" alt="<%= h(page[:image_alt]) %>"></div>
             <div class="portfolio-caption"><div><p><%= h(category) %></p><h3><%= h(title) %></h3></div><i data-lucide="arrow-up-right"></i></div>
           </a>
           <p class="mt-2 max-w-[22rem] text-sm leading-relaxed text-muted"><%= description %></p>
@@ -62,50 +59,30 @@
     </div>
   </section>
 
-  <section id="totalentreprise" class="workload bg-forest text-white" data-workload>
-    <img class="workload__backdrop" loading="lazy" src="/images/totaltentreprise_ai.webp" alt="">
-    <div class="wrap workload__inner">
-      <div class="workload__text">
-        <p class="eyebrow">Totalentreprise</p>
-        <h2 class="section-title">Mange brikker.<br><em>Én samlet plan.</em></h2>
-        <p>At bygge et hjem fra bunden indebærer et væld af beslutninger, praktiske opgaver og tekniske krav. Fra projektering, byggetilladelser, myndighedsdialog og jordbundsundersøgelser til kloakering, fundament, bærende konstruktioner, tag, isolering, el, VVS og ventilation. Dertil kommer energikrav, materialebestilling, affaldssortering, byggepladssikkerhed, koordinering af håndværkere, kvalitetskontrol, dokumentation og færdigmelding til kommunen.</p>
-      </div>
-
-      <div class="workload__stage" data-workload-stage>
-        <div class="workload__person">
-          <div class="workload__badge" aria-hidden="true">
-            <i data-lucide="siren" class="workload__icon workload__icon--stressed"></i>
-            <i data-lucide="handshake" class="workload__icon workload__icon--calm"></i>
-          </div>
-          <p class="workload__caption" aria-hidden="true"><span class="workload__caption--stressed">Dig, med det hele</span><span class="workload__caption--calm">Dig, med én samarbejdspartner</span></p>
+  <section id="kunder" class="bg-forest text-white" aria-labelledby="customers-title">
+    <div class="wrap section-space">
+      <div class="mb-9 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+        <div>
+          <p class="eyebrow mb-5">Hvem vi bygger for</p>
+          <h2 id="customers-title" class="section-title">Til private, erhverv<br><em>og det offentlige.</em></h2>
         </div>
-        <ol class="workload__lanes" aria-label="Opgaver i et nyt hjem, fordelt på faser">
-          <% [
-            ['Planlægning', ['Projektering', 'Byggetilladelser', 'Myndighedsdialog', 'Jordbundsundersøgelser', 'Energikrav']],
-            ['Råhus', ['Kloakering', 'Fundament', 'Bærende konstruktioner', 'Tag', 'Isolering']],
-            ['Installationer', ['El', 'VVS', 'Ventilation']],
-            ['Hele vejen', ['Materialebestilling', 'Koordinering af håndværkere', 'Byggepladssikkerhed', 'Affaldssortering']],
-            ['Aflevering', ['Kvalitetskontrol', 'Dokumentation', 'Færdigmelding til kommunen']]
-          ].each_with_index do |(phase, tasks), index| %>
-            <li class="workload__lane">
-              <h3><span><%= format('%02d', index + 1) %></span><%= phase %></h3>
-              <ul>
-                <% tasks.each do |task| %><li class="workload__chip"><%= task %></li><% end %>
-              </ul>
-            </li>
-          <% end %>
-        </ol>
+        <p class="max-w-[24rem] text-white/75">Vi tager os af mellemstore og store opgaver. Aftaleform og tidsplan tilpasser vi til dem, der skal bruge bygningen.</p>
       </div>
-
-      <div class="workload__text">
-        <p>Heldigvis behøver du ikke selv at holde styr på alt dette. Som totalentreprenør samler vi hele byggeprocessen under ét tag og tager ansvar for både de store linjer og de små detaljer. Fra den første idé til det færdige hjem har du én samarbejdspartner, der sørger for, at alle brikker falder på plads.</p>
-        <p class="workload__promise"><strong>Du skal fokusere på drømmen.</strong> Vi tager os af resten.</p>
-        <ul class="ruled-list">
-          <li>Én fast kontaktperson</li>
-          <li>Fælles tidsplan og aftalt økonomi</li>
-          <li>Løbende opfølgning og dokumentation</li>
-        </ul>
-        <a href="/total-entrepriser-renoveringer/" class="text-link">Mere om totalentreprise <i data-lucide="arrow-up-right"></i></a>
+      <div class="grid gap-12 lg:grid-cols-3 lg:gap-10">
+        <% [
+          ['Private boligejere', 'Totalrenovering, ombygning og tilbygning, hvor flere fag skal spille sammen i dit hjem.', ['Totalrenovering og ombygning', 'Tilbygning, tag og køkken', 'Aftale efter AB Forbruger'], '/total-entrepriser-renoveringer/', 'Totalentreprise til private'],
+          ['Erhverv', 'Ombygning og vedligehold af kontorer, butikker og ejendomme, planlagt efter jeres drift.', ['Kontorer, butikker og udlejning', 'Total- eller fagentreprise', 'I etaper eller uden for åbningstid'], '/erhverv/', 'Tømrer til erhverv'],
+          ['Det offentlige', 'Renovering af skoler, institutioner og kommunale bygninger, der skal kunne bruges imens.', ['Tag, lofter, gulve og ombygning', 'Aftale efter AB 18 eller ABT 18', 'Etaper tilpasset hverdagen'], '/offentlig/', 'Tømrer til det offentlige']
+        ].each do |title, text, points, href, label| %>
+          <article class="flex flex-col items-start" data-reveal>
+            <h3 class="font-display text-[1.85rem] leading-tight"><%= title %></h3>
+            <p class="mt-3 leading-relaxed text-white/75"><%= text %></p>
+            <ul class="ruled-list mt-6 w-full [--rule:#ffffff45]">
+              <% points.each do |point| %><li class="py-3 text-[15px]"><%= point %></li><% end %>
+            </ul>
+            <a href="<%= href %>" class="text-link"><%= label %> <i data-lucide="arrow-up-right"></i></a>
+          </article>
+        <% end %>
       </div>
     </div>
   </section>
@@ -125,7 +102,7 @@
           <p class="timeline-phase">Før opstart</p><h3>Fra idé til aftale</h3><p>Vi taler om dine ønsker og dit budget. Sammen finder vi løsningen, gennemgår tilbuddet og planlægger opstarten.</p>
         </li>
         <li class="timeline-milestone">
-          <p class="timeline-phase">Inden opstart</p><h3>Kontrakt</h3><p>Vi aftaler opgavens omfang og vilkår, pris og tidsplan. For private tager vi udgangspunkt i AB Forbruger.</p>
+          <p class="timeline-phase">Inden opstart</p><h3>Kontrakt</h3><p>Vi aftaler opgavens omfang og vilkår, pris og tidsplan. For private bruger vi AB Forbruger, for erhverv og offentlige AB 18 eller ABT 18.</p>
         </li>
         <li class="timeline-step">
           <span class="timeline-marker" aria-hidden="true"><i data-lucide="hammer"></i></span>
@@ -142,51 +119,18 @@
     </div>
   </section>
 
-  <section id="om-os" class="feature-band about-band">
-    <div class="feature-copy" data-reveal>
-      <p class="eyebrow">Om Grønneled</p>
-      <h2 class="section-title">Tømrere med blik for <em>helheden.</em></h2>
-      <p>Vi er tømrere fra Brøndby, og vores fag begynder i træet. Det ses i samlingen mellem nyt og gammelt gulv, i vinduets placering og i overgangen fra huset til haven.</p>
-      <p>Som håndværkere er vi gæster i dit hjem. Derfor taler vi også om, hvordan du bruger huset, mens vi bygger, og hvornår vi har brug for adgang til de enkelte rum.</p>
-      <a href="/kontakt-os/" class="text-link">Tal med os <i data-lucide="arrow-up-right"></i></a>
-    </div>
-    <img loading="lazy" src="/images/hero.webp" alt="Montering af et dørgreb">
-  </section>
-
-  <div class="wrap section-space home-resources" role="group" aria-label="Kompetencer og ofte stillede spørgsmål">
-    <section id="ydelser">
-      <div><p class="eyebrow">Kompetencer</p><h2 class="section-title">Håndværket <em>bag dit hjem.</em></h2></div>
-      <nav aria-label="Alle kompetencer" class="ruled-list service-links">
-        <% service_pages.sort_by { |slug, _page| slug == 'total-entrepriser-renoveringer' ? 0 : 1 }.each do |slug, page| %>
-          <a href="/<%= slug %>/"><%= h(page[:title]) %> <i data-lucide="arrow-up-right"></i></a>
-        <% end %>
-      </nav>
-    </section>
-
-    <section id="faq">
-      <div><p class="eyebrow">Ofte stillede spørgsmål</p><h2 class="section-title">Før vi <em>går i gang.</em></h2></div>
-      <div class="faq-list ruled-list">
-        <details><summary>Hvad er en totalentreprise?</summary><p>Vi står for projektering og udførelse under én samlet aftale. Du har én kontaktperson, mens vi koordinerer rådgivere og håndværkere, herunder el og VVS.</p></details>
-        <details><summary>Hvornår giver totalentreprise mening?</summary><p>Ved en større renovering, ombygning eller tilbygning afhænger mange fag af hinanden. Totalentreprise er relevant, når du ønsker én virksomhed til at planlægge og lede hele arbejdet.</p></details>
-        <details><summary>Hvordan aftaler vi pris og tidsplan?</summary><p>Vi gennemgår opgavens omfang, materialer, pris og tidsplan med dig. For private tager vi udgangspunkt i AB Forbruger som fælles grundlag for aftalen.</p></details>
-        <details><summary>Hvor udfører I tømrerarbejde?</summary><p>Vi udfører tømrer- og snedkerarbejde i Østsjælland og Nordsjælland, herunder Hørsholm, Gladsaxe, Bagsværd, Helsingør, Gentofte, Lyngby-Taarbæk, Rudersdal, Allerød, Fredensborg, Hillerød, Gribskov, Halsnæs, Frederikssund, Furesø, Egedal, Ballerup, Herlev, København, Frederiksberg, Roskilde, Greve, Solrød og Køge.</p></details>
-        <details><summary>Skal jeg have tegninger klar?</summary><p>Nej. Du kan kontakte os, mens du stadig undersøger mulighederne. Del gerne de mål, billeder, tegninger eller budgetovervejelser, du allerede har.</p></details>
-      </div>
-    </section>
-  </div>
-
   <section id="kontakt" aria-labelledby="home-contact-title" class="home-contact">
     <div class="wrap home-contact__inner">
       <div class="home-contact__copy">
         <p class="eyebrow mb-5">En første samtale</p>
-        <h2 id="home-contact-title" class="section-title">Hvad er næste skridt for <em>dit hjem?</em></h2>
-        <p class="prose-copy">Fortæl os, hvad du gerne vil ændre, og hvor du bor. Så tager vi en snak om mulighederne. Du behøver ikke have tegninger klar.</p>
+        <h2 id="home-contact-title" class="section-title">Hvad er næste skridt for <em>dit projekt?</em></h2>
+        <p class="prose-copy">Fortæl os, hvad du gerne vil ændre, og hvor ejendommen ligger. Så tager vi en snak om mulighederne. Du behøver ikke have tegninger klar.</p>
         <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href="/kontakt-os/#kontaktformular" class="button button-dark">Skriv til os <i data-lucide="arrow-up-right"></i></a>
           <a href="tel:+4593938735" class="text-link !m-0">Ring på 93 93 87 35</a>
         </div>
       </div>
-      <img class="home-contact__image" src="/images/renovering.jpg" alt="En tømrer fra Grønneled skærer en plade til med en dyksav" loading="lazy" width="1824" height="1368">
+      <img class="home-contact__image" src="/images/renovering.webp" alt="En tømrer fra Grønneled skærer en plade til med en dyksav" loading="lazy" width="1600" height="1200">
     </div>
   </section>
 </main>

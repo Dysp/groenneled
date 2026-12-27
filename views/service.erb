@@ -1,5 +1,5 @@
 <main id="main-content">
-  <% blocks = @page[:build_story] ? %i[build_story service_content service_hero] : %i[service_hero service_content] %>
+  <% blocks = @page[:build_story] ? %i[build_story service_hero workload service_content] : %i[service_hero service_content] %>
   <% blocks.each do |block| %>
     <%= erb block %>
   <% end %>

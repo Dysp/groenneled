@@ -1,18 +1,27 @@
 <footer class="bg-forest text-white">
-  <div class="wrap grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-20">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-2 md:py-20 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
     <div>
       <a href="/" class="font-display text-4xl">Grønneled</a>
       <p class="mt-6 max-w-[270px] text-[14px] leading-[1.8] text-white/60">
-        Totalentreprise og tømrerarbejde for private på Østsjælland og i Nordsjælland.
+        Totalentreprise og tømrerarbejde for private, erhverv og det offentlige på Østsjælland og i Nordsjælland.
       </p>
     </div>
     <div>
-      <p class="eyebrow mb-5">Kompetencer</p>
+      <p class="eyebrow mb-5">Ydelser</p>
       <div class="flex flex-col gap-3 text-[14px] text-white/75">
         <% service_pages.each do |slug, page| %>
           <a href="/<%= slug %>/"><%= page[:title] %></a>
         <% end %>
-        <a href="/#om-os">Om Grønneled</a>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow mb-5">Om os</p>
+      <div class="flex flex-col gap-3 text-[14px] text-white/75">
+        <% customer_pages.each do |slug, page| %>
+          <a href="/<%= slug %>/"><%= page[:title] %></a>
+        <% end %>
+        <a href="/om-os/">Om Grønneled</a>
+        <a href="/om-os/#faq">Ofte stillede spørgsmål</a>
         <a href="/#hvorfor-os">Sådan arbejder vi</a>
       </div>
     </div>

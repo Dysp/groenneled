@@ -69,6 +69,7 @@ Ydelsessiderne oprettes ud fra `SERVICE_PAGES` i `pages.rb` og deler skabelonen 
 | `/tag/` | Tag og tagrenovering | `pages.rb` |
 | `/total-entrepriser-renoveringer/` | Totalentreprise og renovering | `pages.rb` |
 | `/andet/` | Andet tømrerarbejde | `pages.rb` |
+| `/om-os/` | Om Grønneled og ofte stillede spørgsmål | `views/about.erb` |
 | `/kontakt-os/` | Kontaktside; `POST` sender formularen | `views/contact.erb` |
 | `/cookie-politik/` | Cookiepolitik | `views/cookies.erb` |
 | `/robots.txt` | Regler for søgerobotter | `app.rb` |
@@ -96,13 +97,15 @@ Undersiderne virker med og uden afsluttende skråstreg. `POST` kræver skråstre
 | [`views/layout.erb`](views/layout.erb) | Fælles HTML, metadata og kontaktikoner |
 | [`views/header.erb`](views/header.erb) | Logo og hovedmenu |
 | [`views/footer.erb`](views/footer.erb) | Footer med ydelser og kontaktoplysninger |
-| [`views/index.erb`](views/index.erb) | Forside, herunder totalentreprise, proces og ofte stillede spørgsmål |
+| [`views/index.erb`](views/index.erb) | Forside med ydelser, kundetyper og proces |
+| [`views/about.erb`](views/about.erb) | Om Grønneled og ofte stillede spørgsmål |
+| [`views/approach.erb`](views/approach.erb) | Stribe med tre punkter om vores tilgang (forsiden og om os) |
 | [`views/service.erb`](views/service.erb) | Fælles skabelon til ydelsessiderne og rækkefølgen af deres sektioner |
 | [`views/service_hero.erb`](views/service_hero.erb) | Hero-sektionen på en ydelsesside |
 | [`views/service_content.erb`](views/service_content.erb) | Tekstafsnit og sidemenu på en ydelsesside |
 | [`views/build_story.erb`](views/build_story.erb) | Rullestyret video, hvor plantegningen bliver til et hus (vises på siden for totalentreprise) |
 | [`views/contact.erb`](views/contact.erb) | Kontaktside og formular |
-| [`views/contact_cta.erb`](views/contact_cta.erb) | Kontaktopfordring nederst på ydelsessiderne |
+| [`views/contact_cta.erb`](views/contact_cta.erb) | Kontaktopfordring nederst på ydelsessiderne og om os-siden |
 | [`views/cookies.erb`](views/cookies.erb) | Cookiepolitik |
 
 ### Frontend
@@ -129,6 +132,7 @@ Undersiderne virker med og uden afsluttende skråstreg. `POST` kræver skråstre
 | --- | --- |
 | En ydelsesside | Siden i `pages.rb` |
 | Forsidens tekster, totalentreprise-illustration og ydelseskort | `views/index.erb` |
+| Om os-teksten og ofte stillede spørgsmål | `views/about.erb` |
 | Detaljepunkter på et hero-billede | `showcaseContent` i `assets/application.js` |
 | Teksterne til byggevideoen | `views/build_story.erb`; `data-build-step` er andelen af rulningen (0-1), hvor teksten vises |
 | Hovedmenuen | `views/header.erb` |
@@ -199,6 +203,8 @@ Sæt variablerne i serverens miljø. Appen indlæser ikke `.env`-filer.
 bundle exec ruby test/pages_test.rb
 bundle exec ruby test/contact_delivery_test.rb
 ```
+
+GitHub kører de samme test på alle pull requests og kontrollerer, at de byggede filer i `public/` er opdaterede. `master` er beskyttet, så ændringer kommer ind via en pull request, når testen er grøn. Arbejdsgangen står i [`AGENTS.md`](AGENTS.md).
 
 Testene kontakter ikke Turnstile, SMTP eller Slack. `pages_test.rb` kontrollerer også bestemte tekster og skal opdateres, når de ændres.
 

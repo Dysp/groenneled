@@ -27,7 +27,6 @@ Thumbs.db
 .claude/
 .codex/
 .github/agents/
-AGENTS.md
 CLAUDE.md
 GEMINI.md
 .github/copilot-instructions.md

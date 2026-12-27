@@ -19,7 +19,7 @@ class ContactDelivery
   PROJECT_LABELS = {
     "project_type" => "Projekttype", "project_size" => "Omtrentligt areal",
     "budget" => "Budget inkl. moms", "planned_start" => "Ønsket byggestart",
-    "project_location" => "Boligens placering", "project_description" => "Beskrivelse af projektet",
+    "project_location" => "Ejendommens placering", "project_description" => "Beskrivelse af projektet",
     "project_link" => "Link til billeder eller tegninger"
   }.freeze
   LIMITS = {
