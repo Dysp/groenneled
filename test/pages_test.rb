@@ -12,6 +12,7 @@ paths = %w[
   /andet/
   /erhverv/
   /offentlig/
+  /om-os/
   /kontakt-os/
   /cookie-politik/
 ]
@@ -35,7 +36,7 @@ def check_image(response, source)
 end
 
 def section(body, id)
-  body[%r{<section\b[^>]*\bid="#{id}"[^>]*>.*?</section>}m] || raise("Homepage: missing section ##{id}")
+  body[%r{<section\b[^>]*\bid="#{id}"[^>]*>.*?</section>}m] || raise("Missing section ##{id}")
 end
 
 def navigation_links(nav)
@@ -54,7 +55,7 @@ end
 total_path = "/total-entrepriser-renoveringer/"
 menu_links = [
   ["/#ydelser", "Ydelser"], [total_path, "Totalentreprise"], ["/erhverv/", "Erhverv"],
-  ["/offentlig/", "Offentlig"], ["/#om-os", "Om os"], ["/kontakt-os/", "Kontakt"]
+  ["/offentlig/", "Offentlig"], ["/om-os/", "Om os"], ["/kontakt-os/", "Kontakt"]
 ]
 
 paths.each do |path|
@@ -93,7 +94,7 @@ paths.each do |path|
   raise "#{path}: missing menu toggle" unless menu && header.match?(/<button\b[^>]*data-menu-button[^>]*aria-controls="mobile-menu"/)
   raise "#{path}: wrong main navigation" unless navigation_links(menu) == menu_links
   active = menu.scan(/<a\b[^>]*aria-current="page"[^>]*>/).map { |link| link[/href="([^"]+)"/, 1] }
-  raise "#{path}: wrong active navigation" unless active == [path].intersection([total_path, "/erhverv/", "/offentlig/", "/kontakt-os/"])
+  raise "#{path}: wrong active navigation" unless active == [path].intersection([total_path, "/erhverv/", "/offentlig/", "/om-os/", "/kontakt-os/"])
   raise "#{path}: missing header contact action" unless header.include?('href="/kontakt-os/#kontaktformular"')
   responses[path] = response.body
 
@@ -166,20 +167,23 @@ raise "Homepage: missing contract terms" unless stages[1].last.include?("Vi afta
 raise "Homepage: missing conditional documentation" unless stages[3].last.include?("Du modtager dokumentation for det udførte arbejde, når det er påkrævet")
 raise "Homepage: expected three phase markers and two milestones" unless timeline.scan('class="timeline-marker" aria-hidden="true"').size == 3 && timeline.scan('class="timeline-milestone"').size == 2
 raise "Homepage: duplicate process section should be removed" if homepage.include?('id="proces"') || homepage.include?("04 / Fra idé til virkelighed")
-faq = section(homepage, "faq")
+about_body = responses.fetch("/om-os/")
+raise "Homepage: about and FAQ belong on the about page" if homepage.include?('id="om-os"') || homepage.include?('id="faq"')
+raise "About page schema missing" unless metadata(about_body).any? { |node| node["@type"] == "AboutPage" }
+faq = section(about_body, "faq")
 answers = faq.scan(%r{<details>\s*<summary>([^<]+)</summary>\s*<p>([^<]+)</p>\s*</details>}).to_h
-raise "Homepage: FAQ should explain totalentreprise" unless answers.fetch("Hvad er en totalentreprise?").include?("én samlet aftale") && answers.fetch("Hvornår giver totalentreprise mening?").include?("større renovering")
-raise "Homepage: FAQ should cover AB Forbruger" unless answers.fetch("Hvordan aftaler vi pris og tidsplan?").include?("AB Forbruger")
-raise "Homepage: FAQ should address business and public clients" unless answers.fetch("Arbejder I også for virksomheder og det offentlige?").include?("AB 18")
-raise "Homepage: FAQ should address drawings" unless answers.fetch("Skal jeg have tegninger klar?").start_with?("Nej.")
+raise "About page: FAQ should explain totalentreprise" unless answers.fetch("Hvad er en totalentreprise?").include?("én samlet aftale") && answers.fetch("Hvornår giver totalentreprise mening?").include?("større renovering")
+raise "About page: FAQ should cover AB Forbruger" unless answers.fetch("Hvordan aftaler vi pris og tidsplan?").include?("AB Forbruger")
+raise "About page: FAQ should address business and public clients" unless answers.fetch("Arbejder I også for virksomheder og det offentlige?").include?("AB 18")
+raise "About page: FAQ should address drawings" unless answers.fetch("Skal jeg have tegninger klar?").start_with?("Nej.")
 %w[Østsjælland Nordsjælland Hørsholm Gladsaxe Bagsværd Helsingør Gentofte].each do |place|
-  raise "Homepage: FAQ missing service area #{place}" unless answers.fetch("Hvor udfører I tømrerarbejde?").include?(place)
+  raise "About page: FAQ missing service area #{place}" unless answers.fetch("Hvor udfører I tømrerarbejde?").include?(place)
 end
 { total_path => "/images/totaltentreprise_ai.png", "/andet/" => "/images/other_ai.png" }.each do |path, image|
   raise "#{path}: missing service image" unless responses.fetch(path).include?(%(src="#{image}"))
 end
-about = section(homepage, "om-os")
-raise "Homepage: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/"') && about.include?('src="/images/hero.webp"')
+about = section(about_body, "om-os")
+raise "About page: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/"') && about.include?('src="/images/hero.webp"')
 responses.each do |path, body|
   raise "#{path}: missing company CVR number" unless body.include?("CVR: 44420163")
   raise "#{path}: company address should not be displayed" if body.include?("Mellemmarksvej 5") || body.include?("maps.app.goo.gl/qt9ejw4Qv78Cx7Aa9")

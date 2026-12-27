@@ -8,6 +8,7 @@ module SearchMetadata
   EMAIL = "info@groenneled.dk"
   HOME_SERVICE = "total-entrepriser-renoveringer"
   HOME_DESCRIPTION = "Tømrer og totalentreprenør på Østsjælland og i Nordsjælland. Grønneled renoverer, bygger om og bygger til for private, virksomheder og det offentlige."
+  ABOUT_DESCRIPTION = "Mød tømrerne bag #{COMPANY_NAME} i Brøndby, og få svar om totalentreprise, pris, tidsplan, aftalevilkår og hvor vi udfører arbejde."
   CONTACT_DESCRIPTION = "Kontakt #{COMPANY_NAME} i Brøndby på 93 93 87 35 eller #{EMAIL}. Få en uforpligtende snak om dit projekt."
 
   def canonical_url
@@ -43,7 +44,7 @@ module SearchMetadata
       name: COMPANY_NAME, inLanguage: "da-DK", publisher: provider
     }
     page = {
-      "@type" => current_page?("/kontakt-os/") ? "ContactPage" : "WebPage",
+      "@type" => { "/om-os/" => "AboutPage", "/kontakt-os/" => "ContactPage" }.fetch(canonical_url.delete_prefix(SITE_URL), "WebPage"),
       "@id" => "#{canonical_url}#page", url: canonical_url, name: page_title,
       description: @description, inLanguage: "da-DK", isPartOf: { "@id" => website["@id"] },
       about: provider

@@ -45,7 +45,7 @@ class App < Sinatra::Base
 
   get "/sitemap.xml" do
     content_type "application/xml"
-    paths = ["/", *service_pages.merge(customer_pages).keys.map { |slug| "/#{slug}/" }, "/kontakt-os/", "/cookie-politik/"]
+    paths = ["/", *service_pages.merge(customer_pages).keys.map { |slug| "/#{slug}/" }, "/om-os/", "/kontakt-os/", "/cookie-politik/"]
     urls = paths.map { |path| "  <url><loc>#{h(SITE_URL + path)}</loc></url>" }
     <<~XML
       <?xml version="1.0" encoding="UTF-8"?>
@@ -79,8 +79,8 @@ class App < Sinatra::Base
 
       ## Virksomhed og kontakt
 
-      - [Om #{COMPANY_NAME}](#{SITE_URL}/): CVR #{CVR}.
-      - [Ofte stillede spørgsmål](#{SITE_URL}/#faq): Hvornår giver totalentreprise mening, og hvad er AB Forbruger?
+      - [Om #{COMPANY_NAME}](#{SITE_URL}/om-os/): CVR #{CVR}.
+      - [Ofte stillede spørgsmål](#{SITE_URL}/om-os/#faq): Hvornår giver totalentreprise mening, og hvad er AB Forbruger?
       - [Kontakt](#{SITE_URL}/kontakt-os/): #{PHONE} eller #{EMAIL}.
     TEXT
   end
@@ -98,6 +98,12 @@ class App < Sinatra::Base
       @description = page[:description]
       erb :service
     end
+  end
+
+  get %r{/om-os/?} do
+    @title = "Om os"
+    @description = ABOUT_DESCRIPTION
+    erb :about
   end
 
   get %r{/kontakt-os/?} do
