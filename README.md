@@ -204,6 +204,8 @@ bundle exec ruby test/pages_test.rb
 bundle exec ruby test/contact_delivery_test.rb
 ```
 
+GitHub kører de samme test på alle pull requests og kontrollerer, at de byggede filer i `public/` er opdaterede. `master` er beskyttet, så ændringer kommer ind via en pull request, når testen er grøn. Arbejdsgangen står i [`AGENTS.md`](AGENTS.md).
+
 Testene kontakter ikke Turnstile, SMTP eller Slack. `pages_test.rb` kontrollerer også bestemte tekster og skal opdateres, når de ændres.
 
 ## Før offentliggørelse
