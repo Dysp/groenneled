@@ -183,7 +183,7 @@ end
   raise "#{path}: missing service image" unless responses.fetch(path).include?(%(src="#{image}"))
 end
 about = section(about_body, "om-os")
-raise "About page: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/"') && about.include?('src="/images/hero.webp"')
+raise "About page: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/#kontaktformular"') && about.include?('src="/images/renovering.webp"')
 responses.each do |path, body|
   raise "#{path}: missing company CVR number" unless body.include?("CVR: 44420163")
   raise "#{path}: company address should not be displayed" if body.include?("Mellemmarksvej 5") || body.include?("maps.app.goo.gl/qt9ejw4Qv78Cx7Aa9")

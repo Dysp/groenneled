@@ -1,15 +1,22 @@
 <main id="main-content">
-  <section id="om-os" class="feature-band about-band">
-    <div class="feature-copy" data-reveal>
-      <nav aria-label="Brødkrumme" class="mb-10 text-[12px] text-muted"><a href="/">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page">Om os</span></nav>
-      <p class="eyebrow">Om Grønneled</p>
-      <h1 class="section-title">Tømrere med blik for <em>helheden.</em></h1>
-      <p>Vi er tømrere fra Brøndby, og vores fag begynder i træet. Det ses i samlingen mellem nyt og gammelt gulv, i vinduets placering og i overgangen fra huset til haven.</p>
-      <p>Som håndværkere er vi gæster i dit hjem. Derfor taler vi også om, hvordan du bruger huset, mens vi bygger, og hvornår vi har brug for adgang til de enkelte rum.</p>
-      <a href="/kontakt-os/" class="text-link">Tal med os <i data-lucide="arrow-up-right"></i></a>
+  <section id="om-os" class="bg-forest text-white">
+    <div class="grid lg:grid-cols-2">
+      <div class="service-hero__copy">
+        <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:underline">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page">Om os</span></nav>
+        <h1 class="section-title max-w-[600px]"><span class="eyebrow mb-6">Om Grønneled</span> Tømrere med blik for <em>helheden.</em></h1>
+        <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Vi er tømrere fra Brøndby, og vores fag begynder i træet. Det ses i samlingen mellem nyt og gammelt gulv, i vinduets placering og i overgangen fra huset til haven.</p>
+        <p class="mt-4 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Som håndværkere er vi gæster i dit hjem. Derfor taler vi også om, hvordan du bruger huset, mens vi bygger, og hvornår vi har brug for adgang til de enkelte rum.</p>
+        <a href="/kontakt-os/#kontaktformular" class="button button-light mt-9">Tal med os <i data-lucide="arrow-up-right"></i></a>
+      </div>
+      <div class="project-feature__image">
+        <div class="project-feature__frame project-feature__frame--right">
+          <img src="/images/renovering.webp" fetchpriority="high" alt="En tømrer fra Grønneled skærer en plade til med en dyksav">
+        </div>
+      </div>
     </div>
-    <img fetchpriority="high" src="/images/hero.webp" alt="Montering af et dørgreb">
   </section>
+
+  <%= erb :approach %>
 
   <section id="faq" class="wrap section-space faq-section">
     <div><p class="eyebrow mb-5">Ofte stillede spørgsmål</p><h2 class="section-title">Før vi <em>går i gang.</em></h2></div>

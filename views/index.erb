@@ -8,7 +8,11 @@
     </div>
     <div class="wrap villa-content">
       <div class="villa-copy">
-        <h1><span class="eyebrow">Tømrer &amp; totalentreprise</span> Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
+        <p class="villa-brand">
+          <i class="villa-brand__mark" aria-hidden="true"></i>
+          <span>Grønneled<small>Tømrerentreprise</small></span>
+        </p>
+        <h1><span class="sr-only">Tømrer &amp; totalentreprise</span> Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
         <p class="villa-intro">Vi renoverer, bygger om og bygger til for private boligejere i København og Nordsjælland. Vi bygger også for virksomheder og det offentlige.</p>
         <div class="villa-actions">
           <a href="/kontakt-os/" class="button button-light">Fortæl om dit projekt <i data-lucide="arrow-up-right"></i></a>
@@ -23,13 +27,7 @@
     </div>
   </section>
 
-  <section aria-label="Vores tilgang" class="border-b border-rule bg-mist">
-    <ul class="wrap grid gap-3 py-5 text-sm font-semibold text-forest md:grid-cols-3 md:py-6">
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> Mellemstore og store projekter</li>
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> Kvalitet i hver eneste detalje</li>
-      <li class="flex items-center gap-3"><span aria-hidden="true" class="text-lg">✳</span> En personlig og tryg proces</li>
-    </ul>
-  </section>
+  <%= erb :approach %>
 
   <section id="ydelser" class="wrap section-space">
     <div class="mb-9 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between" data-reveal>

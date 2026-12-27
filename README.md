@@ -99,6 +99,7 @@ Undersiderne virker med og uden afsluttende skråstreg. `POST` kræver skråstre
 | [`views/footer.erb`](views/footer.erb) | Footer med ydelser og kontaktoplysninger |
 | [`views/index.erb`](views/index.erb) | Forside med ydelser, kundetyper og proces |
 | [`views/about.erb`](views/about.erb) | Om Grønneled og ofte stillede spørgsmål |
+| [`views/approach.erb`](views/approach.erb) | Stribe med tre punkter om vores tilgang (forsiden og om os) |
 | [`views/service.erb`](views/service.erb) | Fælles skabelon til ydelsessiderne og rækkefølgen af deres sektioner |
 | [`views/service_hero.erb`](views/service_hero.erb) | Hero-sektionen på en ydelsesside |
 | [`views/service_content.erb`](views/service_content.erb) | Tekstafsnit og sidemenu på en ydelsesside |
