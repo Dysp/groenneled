@@ -12,9 +12,9 @@ Work in the main folder, so the owner's server on <http://localhost:9292> shows 
 ## "Ship it"
 
 1. Commit on the feature branch, push, and open a pull request with `gh pr create`.
-2. Run `gh pr merge --auto --merge`. GitHub merges when the `test` check passes.
-3. If `master` has moved, run `gh pr update-branch`. On conflicts, merge `origin/master` into the feature branch, resolve, rebuild `public/` and run the tests.
-4. Wait with `gh pr checks --watch`. After the merge: `git switch master && git pull --ff-only && git branch -d feature/<short-name>`.
+2. If `master` has moved, run `gh pr update-branch`. On conflicts, merge `origin/master` into the feature branch, resolve, rebuild `public/` and run the tests.
+3. Wait with `gh pr checks --watch`, then give the owner the pull request link and stop. A person reviews and merges it on GitHub. Never run `gh pr merge` or turn on auto-merge.
+4. When the owner says it is merged: `git switch master && git pull --ff-only && git branch -d feature/<short-name>`.
 
 `master` is protected. Never push to it directly and never bypass a failing check.
 
