@@ -265,8 +265,12 @@ if (workload && window.matchMedia('(prefers-reduced-motion: no-preference)').mat
   const render = () => {
     frame = 0;
     const { top, height } = stage.getBoundingClientRect();
-    const start = window.innerHeight * 0.4;
-    workload.style.setProperty('--chaos', clamp((top + height / 2 - start) / start).toFixed(3));
+    // Ordering runs while the stage's centre travels from 95% to 55% of the viewport height.
+    const done = window.innerHeight * 0.55;
+    const span = window.innerHeight * 0.4;
+    const chaos = clamp((top + height / 2 - done) / span);
+    workload.style.setProperty('--chaos', chaos.toFixed(3));
+    workload.style.setProperty('--person-chaos', (1 - clamp((1 - chaos - 0.2) / 0.8)).toFixed(3));
   };
   const schedule = () => {
     frame ||= requestAnimationFrame(render);
