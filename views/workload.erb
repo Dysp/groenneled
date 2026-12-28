@@ -17,10 +17,10 @@
         </div>
         <ol class="workload__lanes" aria-label="Opgaver i et nyt hjem, fordelt på faser">
           <% [
-            ['Planlægning', ['Projektering', 'Byggetilladelser', 'Myndighedsdialog', 'Jordbundsundersøgelser', 'Energikrav']],
+            ['Planlægning', ['Projektering', 'Byggetilladelser', "Myndigheds\u00ADdialog", "Jordbunds\u00ADundersøgelser", 'Energikrav']],
             ['Råhus', ['Kloakering', 'Fundament', 'Bærende konstruktioner', 'Tag', 'Isolering']],
             ['Installationer', ['El', 'VVS', 'Ventilation']],
-            ['Hele vejen', ['Materialebestilling', 'Koordinering af håndværkere', 'Byggepladssikkerhed', 'Affaldssortering']],
+            ['Hele vejen', ["Materiale\u00ADbestilling", 'Koordinering af håndværkere', "Byggeplads\u00ADsikkerhed", 'Affaldssortering']],
             ['Aflevering', ['Kvalitetskontrol', 'Dokumentation', 'Færdigmelding til kommunen']]
           ].each_with_index do |(phase, tasks), index| %>
             <li class="workload__lane">
