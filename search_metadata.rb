@@ -7,8 +7,8 @@ module SearchMetadata
   PHONE = "+4593938735"
   EMAIL = "info@groenneled.dk"
   HOME_SERVICE = "total-entrepriser-renoveringer"
-  HOME_DESCRIPTION = "Tømrer og totalentreprenør på Østsjælland og i Nordsjælland. Grønneled renoverer, bygger om og bygger til for private, virksomheder og det offentlige."
-  ABOUT_DESCRIPTION = "Mød tømrerne bag #{COMPANY_NAME} i Brøndby, og få svar om totalentreprise, pris, tidsplan, aftalevilkår og hvor vi udfører arbejde."
+  HOME_DESCRIPTION = "Tømrer på Østsjælland og i Nordsjælland. Grønneled udfører fag-, hoved- og totalentreprise for private, virksomheder og det offentlige."
+  ABOUT_DESCRIPTION = "Mød tømrerne bag #{COMPANY_NAME} i Brøndby, og få svar om fag-, hoved- og totalentreprise, pris, tidsplan, aftalevilkår og hvor vi udfører arbejde."
   CONTACT_DESCRIPTION = "Kontakt #{COMPANY_NAME} i Brøndby på 93 93 87 35 eller #{EMAIL}. Få en uforpligtende snak om dit projekt."
 
   def canonical_url

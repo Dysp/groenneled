@@ -76,7 +76,7 @@ paths.each do |path|
   raise "#{path}: inconsistent titles" unless page && page["name"] == title && tags["og:title"] == title
   raise "#{path}: inconsistent descriptions" unless !description.strip.empty? && page["description"] == description && tags["og:description"] == description
   if path == "/"
-    raise "Homepage: missing SEO focus in title" unless ["Totalentreprise", "København", "Nordsjælland"].all? { |term| title.include?(term) }
+    raise "Homepage: missing SEO focus in title" unless ["totalentreprise", "København", "Nordsjælland"].all? { |term| title.include?(term) }
     raise "Homepage: missing area and audiences in description" unless ["Østsjælland", "Nordsjælland", "virksomheder", "det offentlige"].all? { |term| description.include?(term) }
     raise "Homepage: inconsistent assistant description" unless directory.body.lines.map(&:chomp).include?("> #{description}")
     raise "Homepage: assistant directory should lead with totalentreprise" unless directory.body[/^- \[.*?\]\(([^)]+)\)/, 1] == origin + total_path
@@ -119,7 +119,7 @@ raise "Homepage: unfinished placeholder content should not be displayed" if home
 
 villa, approach = homepage.scan(%r{<section\b.*?</section>}m).first(2)
 raise "Homepage: missing approach strip after the hero" unless approach.include?('aria-label="Vores tilgang"') && ["Mellemstore og store projekter", "Kvalitet i hver eneste detalje", "En personlig og tryg proces"].all? { |line| approach.include?(line) }
-raise "Homepage: villa should introduce residential renovation" unless villa.include?("Tømrer &amp; totalentreprise") && villa.include?("private boligejere i København og Nordsjælland")
+raise "Homepage: villa should introduce residential renovation" unless villa.include?("Tømrer &amp; fag-, hoved- og totalentreprise") && villa.include?("private boligejere i København og Nordsjælland")
 raise "Homepage: missing villa actions" unless villa.include?('href="#ydelser"') && villa.include?('href="/kontakt-os/"')
 slides = villa.scan(/<img\b[^>]*>/)
 raise "Homepage: expected three villa slides" unless slides.size == 3
@@ -136,7 +136,7 @@ raise "Homepage: missing live slide count" unless villa.match?(%r{aria-live="pol
   raise "Homepage: missing #{label} control" unless villa.scan(/<button\b[^>]*>/).any? { |button| button.include?(%(data-step="#{step}")) && button.include?(%(aria-label="#{label}")) }
 end
 portfolio = section(homepage, "ydelser")
-raise "Homepage: missing service overview or visualization disclosure" unless portfolio.include?("Det vi laver") && portfolio.include?("Plads til dine idéer.") && portfolio.include?("Billederne er visualiseringer, ikke fotos af udførte Grønneled-projekter.")
+raise "Homepage: missing service overview" unless portfolio.include?("Det vi laver") && portfolio.include?("Plads til dine idéer.")
 raise "Homepage: illustrations must not be presented as completed projects" if portfolio.match?(/(?:vores|udførte|gennemførte|realiserede) projekter|kundecases/i)
 articles = portfolio.scan(%r{<article\b.*?</article>}m)
 raise "Homepage: expected six featured services" unless articles.size == 6
@@ -171,11 +171,11 @@ about_body = responses.fetch("/om-os/")
 raise "Homepage: about and FAQ belong on the about page" if homepage.include?('id="om-os"') || homepage.include?('id="faq"')
 raise "About page schema missing" unless metadata(about_body).any? { |node| node["@type"] == "AboutPage" }
 faq = section(about_body, "faq")
-answers = faq.scan(%r{<details>\s*<summary>([^<]+)</summary>\s*<p>([^<]+)</p>\s*</details>}).to_h
+answers = faq.scan(%r{<details>\s*<summary>([^<]+)</summary>(.*?)</details>}m).to_h
 raise "About page: FAQ should explain totalentreprise" unless answers.fetch("Hvad er en totalentreprise?").include?("én samlet aftale") && answers.fetch("Hvornår giver totalentreprise mening?").include?("større renovering")
 raise "About page: FAQ should cover AB Forbruger" unless answers.fetch("Hvordan aftaler vi pris og tidsplan?").include?("AB Forbruger")
 raise "About page: FAQ should address business and public clients" unless answers.fetch("Arbejder I også for virksomheder og det offentlige?").include?("AB 18")
-raise "About page: FAQ should address drawings" unless answers.fetch("Skal jeg have tegninger klar?").start_with?("Nej.")
+raise "About page: FAQ should address drawings" unless answers.fetch("Skal jeg have tegninger klar?").include?("<p>Nej.")
 %w[Østsjælland Nordsjælland Hørsholm Gladsaxe Bagsværd Helsingør Gentofte].each do |place|
   raise "About page: FAQ missing service area #{place}" unless answers.fetch("Hvor udfører I tømrerarbejde?").include?(place)
 end
@@ -183,9 +183,10 @@ end
   raise "#{path}: missing service image" unless responses.fetch(path).include?(%(src="#{image}"))
 end
 about = section(about_body, "om-os")
-raise "About page: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/#kontaktformular"') && about.include?('src="/images/renovering.webp"')
+raise "About page: missing respect for customers' homes" unless about.include?("Som håndværkere er vi gæster i dit hjem") && about.include?('href="/kontakt-os/#kontaktformular"') && about.include?('src="/images/omos_ai.webp"')
 responses.each do |path, body|
   raise "#{path}: missing company CVR number" unless body.include?("CVR: 44420163")
+  raise "#{path}: missing AI image disclosure" unless body[%r{<footer\b.*?</footer>}m].include?("genereret med kunstig intelligens")
   raise "#{path}: company address should not be displayed" if body.include?("Mellemmarksvej 5") || body.include?("maps.app.goo.gl/qt9ejw4Qv78Cx7Aa9")
 end
 raise "Cookie policy: questions section should be removed" if responses.fetch("/cookie-politik/").include?("Spørgsmål?")
@@ -210,7 +211,6 @@ SERVICE_PAGES.merge(CUSTOMER_PAGES).each do |slug, page|
   end
   raise "#{slug}: expected three detail markers" unless body.scan(/data-detail-toggle\b/).size == 3
   raise "#{slug}: missing detail panel" unless body.include?('id="detail-note"') && body.include?("data-detail-close")
-  raise "#{slug}: missing reference disclaimer" unless body.include?("ikke dokumentation for et bestemt Grønneled-projekt")
   hero = body[/<main\b.*?<section\b.*?<\/section>/m]
   raise "#{slug}: detail markers should be in the hero" unless hero && hero.scan(/data-detail-toggle\b/).size == 3
   raise "#{slug}: duplicate showcase section" if body.include?('class="project-showcase wrap')

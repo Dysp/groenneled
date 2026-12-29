@@ -302,6 +302,32 @@ if (workload && window.matchMedia('(prefers-reduced-motion: no-preference)').mat
   scatter();
 }
 
+document.querySelectorAll('.faq-list details').forEach((details) => {
+  const answer = details.querySelector('.faq-answer');
+  let animation;
+
+  details.querySelector('summary').addEventListener('click', (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.preventDefault();
+    const opening = !details.open || details.classList.contains('is-closing');
+    // Start from the current height, so a click during an animation turns it around.
+    const from = details.open ? answer.offsetHeight : 0;
+    const opacity = details.open ? getComputedStyle(answer).opacity : 0;
+    animation?.cancel();
+    details.open = true;
+    details.classList.toggle('is-closing', !opening);
+    animation = answer.animate(
+      { height: [`${from}px`, `${opening ? answer.scrollHeight : 0}px`], opacity: [opacity, opening ? 1 : 0] },
+      { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }
+    );
+    animation.onfinish = () => {
+      details.open = opening;
+      details.classList.remove('is-closing');
+      animation.cancel();
+    };
+  });
+});
+
 const revealItems = document.querySelectorAll('[data-reveal]');
 
 if ('IntersectionObserver' in window) {

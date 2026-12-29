@@ -105,7 +105,8 @@ Undersiderne virker med og uden afsluttende skråstreg. `POST` kræver skråstre
 | [`views/service_content.erb`](views/service_content.erb) | Tekstafsnit og sidemenu på en ydelsesside |
 | [`views/build_story.erb`](views/build_story.erb) | Rullestyret video, hvor plantegningen bliver til et hus (vises på siden for totalentreprise) |
 | [`views/contact.erb`](views/contact.erb) | Kontaktside og formular |
-| [`views/contact_cta.erb`](views/contact_cta.erb) | Kontaktopfordring nederst på ydelsessiderne og om os-siden |
+| [`views/contact_cta.erb`](views/contact_cta.erb) | Kontaktopfordring nederst på forsiden (med foto), ydelsessiderne og om os-siden |
+| [`views/breadcrumb.erb`](views/breadcrumb.erb) | Brødkrumme på ydelsessiderne |
 | [`views/cookies.erb`](views/cookies.erb) | Cookiepolitik |
 
 ### Frontend

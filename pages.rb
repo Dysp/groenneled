@@ -172,13 +172,12 @@ CUSTOMER_PAGES = {
   "erhverv" => {
     title: "Erhverv",
     search_title: "Tømrer til erhverv: kontor, butik og ejendom",
-    description: "Tømrer og entreprenør til erhverv på Østsjælland og i Nordsjælland. Ombygning af kontorer, butikker og ejendomme i total- eller fagentreprise.",
+    description: "Tømrer og entreprenør til erhverv på Østsjælland og i Nordsjælland. Ombygning af kontorer, butikker og ejendomme i fag-, hoved- eller totalentreprise.",
     eyebrow: "Tømrer til erhverv",
     heading: "Byggeri, der passer til jeres drift.",
     intro: "Skal kontoret indrettes på en ny måde, butikken bygges om eller ejendommen renoveres? Vi planlægger arbejdet, så jeres medarbejdere, kunder og lejere bliver forstyrret mindst muligt.",
-    image: "/images/renovering.jpg",
-    image_alt: "En tømrer fra Grønneled skærer en plade til med en dyksav",
-    own_photo: true,
+    image: "/images/moderncafe_ai.png",
+    image_alt: "Illustration af en moderne café med træinventar og stenbordplade",
     sections: [
       {
         title: "Kontorer, butikker og ejendomme",
@@ -194,10 +193,11 @@ CUSTOMER_PAGES = {
         paragraphs: ["Før vi går i gang, gennemgår vi adgangsforhold, støj, støv og de tidspunkter, hvor lokalerne skal være i brug. Arbejdet kan deles op i etaper, så I kan blive i en del af lokalerne.", "Vi kan også arbejde uden for åbningstid, når opgaven kræver det. Det aftaler vi på forhånd, så både tidsplan og pris er kendt."]
       },
       {
-        title: "Totalentreprise eller fagentreprise",
+        title: "Fag-, hoved- eller totalentreprise",
         paragraphs: ["I vælger selv, hvor stor en del af byggeriet vi skal have ansvaret for."],
         points: [
           ["Totalentreprise", "Én aftale om både projektering og udførelse. Vi koordinerer rådgivere og håndværkere, og aftalen indgås efter ABT 18."],
+          ["Hovedentreprise", "Vi står for hele udførelsen og koordinerer de øvrige håndværkere efter jeres eller jeres rådgivers projekt. Her bruger vi AB 18."],
           ["Fagentreprise", "Vi udfører tømrerarbejdet som en del af et større byggeri, enten direkte for bygherren eller for en anden entreprenør. Her bruger vi AB 18."]
         ]
       },
@@ -214,12 +214,12 @@ CUSTOMER_PAGES = {
     eyebrow: "Tømrer til det offentlige",
     heading: "Bygninger, der skal fungere hver dag.",
     intro: "Skoler, daginstitutioner og kommunale bygninger skal ofte kunne bruges, mens der bygges. Vi hjælper offentlige bygherrer med renovering, ombygning og vedligehold, der er planlagt efter hverdagen i bygningen.",
-    image: "/images/tag.png",
-    image_alt: "Tagrenovering med nye lægter og røde tegl på en bygning med stillads",
+    image: "/images/folkeskolerenovering_ai.png",
+    image_alt: "Illustration af en folkeskole under renovering med stillads og håndværkere",
     sections: [
       {
         title: "Renovering og vedligehold af offentlige bygninger",
-        paragraphs: ["Vi hjælper kommuner og institutioner med tømrerarbejde og med større opgaver, hvor flere fag skal koordineres."],
+        paragraphs: ["Vi hjælper kommuner og institutioner i fag-, hoved- og totalentreprise, fra en enkelt tømreropgave til større projekter, hvor flere fag skal koordineres."],
         points: [
           ["Tag og klimaskærm", "Tagrenovering, reparationer og inddækning, der beskytter bygningen mod vejret."],
           ["Indvendig ombygning", "Skillevægge, døre, gulve og akustiklofter til undervisning, institutioner og kontorer."],
@@ -232,7 +232,7 @@ CUSTOMER_PAGES = {
       },
       {
         title: "Klare aftaler efter AB 18 og ABT 18",
-        paragraphs: ["Vi bruger AB 18, når vi udfører et projekt, som I eller jeres rådgiver har projekteret. Skal vi stå for både projektering og udførelse, bruger vi ABT 18.", "I får én fast kontaktperson, en fælles tidsplan og løbende opfølgning. Ved afleveringen får I den aftalte dokumentation for det udførte arbejde."]
+        paragraphs: ["Vi bruger AB 18 i fag- og hovedentrepriser, hvor I eller jeres rådgiver har projekteret. Skal vi stå for både projektering og udførelse, bruger vi ABT 18.", "I får én fast kontaktperson, en fælles tidsplan og løbende opfølgning. Ved afleveringen får I den aftalte dokumentation for det udførte arbejde."]
       },
       {
         title: "Tag fat i os tidligt",

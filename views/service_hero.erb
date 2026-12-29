@@ -5,7 +5,7 @@
   <section class="<%= light ? 'bg-mist text-forest' : 'bg-forest text-white' %>">
     <div class="grid lg:grid-cols-2">
       <div class="service-hero__copy">
-        <nav aria-label="Brødkrumme" class="mb-12 text-[12px] <%= light ? 'text-muted' : 'text-white/65' %>"><a href="/" class="hover:underline">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page"><%= @page[:title] %></span></nav>
+        <%= erb :breadcrumb, locals: { classes: 'mb-12 text-[12px] text-white/65' } unless light %>
         <h1 class="section-title max-w-[600px]"><span class="eyebrow mb-6"><%= @page[:eyebrow] %></span> <%= @page[:heading] %></h1>
         <p class="mt-7 max-w-[560px] text-[16px] leading-[1.9] <%= light ? 'text-muted' : 'text-white/75' %>"><%= @page[:intro] %></p>
         <a href="/kontakt-os/#kontaktformular" class="button <%= light ? 'button-dark' : 'button-light' %> mt-9">Tal med os om dit projekt <i data-lucide="arrow-up-right"></i></a>
@@ -15,7 +15,6 @@
               <button id="project-tab-<%= key %>" class="service-hero__tab<%= ' is-active' if index.zero? %>" type="button" role="tab" aria-selected="<%= index.zero? %>" aria-controls="project-feature" data-showcase="<%= key %>" <%= 'tabindex="-1"' unless index.zero? %>><%= label %></button>
             <% end %>
           </div>
-          <p class="mt-6 max-w-[480px] text-[11px] leading-relaxed <%= light ? 'text-muted' : 'text-white/65' %>">Billederne er visuelle referencer. De er ikke dokumentation for et bestemt Grønneled-projekt.</p>
         <% end %>
       </div>
       <div class="project-feature__image"<% if showcases %> id="project-feature" role="tabpanel" aria-labelledby="project-tab-<%= first_showcase %>" tabindex="0" data-detail-image<% end %>>
@@ -27,7 +26,6 @@
             <% end %>
           <% end %>
         </div>
-        <% unless @page[:own_photo] %><span class="project-feature__stamp">Visuel reference</span><% end %>
         <% if showcases %>
           <div class="detail-note" id="detail-note" hidden>
             <button type="button" class="detail-note__close" aria-label="Luk detalje" data-detail-close>×</button>
