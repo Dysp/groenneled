@@ -1,12 +1,27 @@
-<section id="kontakt" class="contact-cta">
-  <div class="wrap grid gap-6 py-12 md:py-16 lg:grid-cols-2 lg:items-end">
-    <div>
-      <p class="eyebrow mb-5">En første samtale</p>
-      <h2 class="section-title">Lad os tale om <em>dit projekt.</em></h2>
+<section id="kontakt" class="contact-cta" aria-labelledby="contact-cta-title">
+  <div class="contact-cta__inner <%= photo ? 'contact-cta__inner--photo' : 'wrap' %>">
+    <div class="contact-cta__copy">
+      <p class="eyebrow">En første samtale</p>
+      <h2 id="contact-cta-title" class="section-title">Hvad er næste skridt for <em>dit projekt?</em></h2>
+      <p class="prose-copy">Fortæl os, hvad du gerne vil ændre, og hvor ejendommen ligger. Så tager vi en snak om mulighederne. Du behøver ikke have tegninger klar.</p>
     </div>
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 lg:justify-self-end">
-      <a href="/kontakt-os/#kontaktformular" class="button button-dark">Skriv til os <i data-lucide="arrow-up-right"></i></a>
-      <a class="text-link !m-0" href="tel:+4593938735">Ring på 93 93 87 35</a>
-    </div>
+    <ul class="contact-cta__actions">
+      <% [
+        ['/kontakt-os/#kontaktformular', 'write', 'Skriv til os', 'Fortæl om dit projekt'],
+        ['tel:+4593938735', 'phone', 'Ring til os', '93 93 87 35'],
+        ['mailto:info@groenneled.dk', 'mail', 'Send en e-mail', 'info@groenneled.dk']
+      ].each do |href, icon, label, value| %>
+        <li>
+          <a href="<%= href %>">
+            <svg aria-hidden="true"><use href="#icon-<%= icon %>"></use></svg>
+            <span><small><%= label %></small><%= value %></span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+    <% if photo %>
+      <img class="contact-cta__photo" src="/images/project_meeting_ai.webp" alt="Illustration af en tømrer, der taler med et par om deres projekt ved spisebordet" loading="lazy" width="1672" height="941">
+    <% end %>
   </div>
 </section>

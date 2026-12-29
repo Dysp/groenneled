@@ -3,5 +3,5 @@
   <% blocks.each do |block| %>
     <%= erb block %>
   <% end %>
-    <%= erb :contact_cta %>
+    <%= erb :contact_cta, locals: { photo: false } %>
   </main>

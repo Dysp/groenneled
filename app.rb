@@ -80,13 +80,13 @@ class App < Sinatra::Base
       ## Virksomhed og kontakt
 
       - [Om #{COMPANY_NAME}](#{SITE_URL}/om-os/): CVR #{CVR}.
-      - [Ofte stillede spørgsmål](#{SITE_URL}/om-os/#faq): Hvornår giver totalentreprise mening, og hvad er AB Forbruger?
+      - [Ofte stillede spørgsmål](#{SITE_URL}/om-os/#faq): Hvad er forskellen på fag-, hoved- og totalentreprise, og hvad er AB Forbruger?
       - [Kontakt](#{SITE_URL}/kontakt-os/): #{PHONE} eller #{EMAIL}.
     TEXT
   end
 
   get "/" do
-    @title = "Totalentreprise og tømrer i København og Nordsjælland"
+    @title = "Fag-, hoved- og totalentreprise i København og Nordsjælland"
     @description = HOME_DESCRIPTION
     erb :index
   end

@@ -1,30 +1,32 @@
 <main id="main-content">
-  <section class="villa-hero" aria-label="Totalentreprise og renovering">
-    <div class="villa-views">
-      <% %w[total-entrepriser-renoveringer kokken terrasse-tilbygning].each_with_index do |slug, index| %>
-        <% page = service_pages.fetch(slug) %>
-        <img src="<%= webp_path(page[:image]) %>" alt="<%= h(page[:image_alt]) %>" aria-hidden="<%= index != 0 %>" fetchpriority="<%= index.zero? ? 'high' : 'low' %>">
-      <% end %>
-    </div>
-    <div class="wrap villa-content">
-      <div class="villa-copy">
-        <p class="villa-brand">
-          <i class="villa-brand__mark" aria-hidden="true"></i>
-          <span>Grønneled<small>Tømrerentreprise</small></span>
-        </p>
-        <h1><span class="sr-only">Tømrer &amp; totalentreprise</span> Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
-        <p class="villa-intro">Vi renoverer, bygger om og bygger til for private boligejere i København og Nordsjælland. Vi bygger også for virksomheder og det offentlige.</p>
+  <section class="villa-hero" aria-label="Entreprise og renovering">
+    <div class="villa-copy">
+      <h1><span class="sr-only">Tømrer &amp; fag-, hoved- og totalentreprise</span> Dit hjem.<br>Gennemtænkt<br><em>fra første streg.</em></h1>
+      <div class="villa-lead">
+        <p class="villa-intro">Vi renoverer, bygger om og bygger til for private boligejere i København og Nordsjælland. Vi bygger også for virksomheder og det offentlige – i fag-, hoved- og totalentreprise.</p>
         <div class="villa-actions">
           <a href="/kontakt-os/" class="button button-light">Fortæl om dit projekt <i data-lucide="arrow-up-right"></i></a>
           <a href="#ydelser" class="text-link">Se vores ydelser <i data-lucide="arrow-down"></i></a>
         </div>
+        <p class="villa-brand">
+          <i class="villa-brand__mark" aria-hidden="true"></i>
+          <span>Grønneled<small>Tømrerentreprise</small></span>
+          <svg class="villa-brand__ring" aria-hidden="true"><circle pathLength="1" cx="50%" cy="50%" r="50%"/></svg>
+        </p>
       </div>
+    </div>
+    <div class="villa-views">
+      <% [['total-entrepriser-renoveringer', '92%'], ['kokken', '62%'], ['terrasse-tilbygning', '80%']].each_with_index do |(slug, focus), index| %>
+        <% page = service_pages.fetch(slug) %>
+        <img src="<%= webp_path(page[:image]) %>" alt="<%= h(page[:image_alt]) %>" style="--focus: <%= focus %>" aria-hidden="<%= index != 0 %>" fetchpriority="<%= index.zero? ? 'high' : 'low' %>">
+      <% end %>
       <div class="villa-controls" hidden>
         <span class="villa-count" aria-live="polite" aria-atomic="true"><span data-current>01</span><span class="villa-track"></span>03</span>
         <button type="button" aria-label="Forrige billede" title="Forrige billede" data-step="-1"><i data-lucide="arrow-left"></i></button>
         <button type="button" aria-label="Næste billede" title="Næste billede" data-step="1"><i data-lucide="arrow-right"></i></button>
       </div>
     </div>
+    <p class="villa-disclaimer">AI-generede billeder. Skal udskiftes med originale fotos af Grønneled projekter.</p>
   </section>
 
   <%= erb :approach %>
@@ -37,7 +39,6 @@
       </div>
       <p class="max-w-[21rem] text-muted">Skal huset renoveres, bygges om eller have flere kvadratmeter? Vi samler fagene og finder løsninger, der passer til dig.</p>
     </div>
-    <p class="mb-5 text-sm text-muted">Billederne er visualiseringer, ikke fotos af udførte Grønneled-projekter.</p>
     <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       <% [
         ['total-entrepriser-renoveringer', 'Totalentreprise & renovering', 'Fra idé til færdigt projekt', 'Én kontaktperson og samlet styring af dit bygge- eller renoveringsprojekt.'],
@@ -70,9 +71,9 @@
       </div>
       <div class="grid gap-12 lg:grid-cols-3 lg:gap-10">
         <% [
-          ['Private boligejere', 'Totalrenovering, ombygning og tilbygning, hvor flere fag skal spille sammen i dit hjem.', ['Totalrenovering og ombygning', 'Tilbygning, tag og køkken', 'Aftale efter AB Forbruger'], '/total-entrepriser-renoveringer/', 'Totalentreprise til private'],
-          ['Erhverv', 'Ombygning og vedligehold af kontorer, butikker og ejendomme, planlagt efter jeres drift.', ['Kontorer, butikker og udlejning', 'Total- eller fagentreprise', 'I etaper eller uden for åbningstid'], '/erhverv/', 'Tømrer til erhverv'],
-          ['Det offentlige', 'Renovering af skoler, institutioner og kommunale bygninger, der skal kunne bruges imens.', ['Tag, lofter, gulve og ombygning', 'Aftale efter AB 18 eller ABT 18', 'Etaper tilpasset hverdagen'], '/offentlig/', 'Tømrer til det offentlige']
+          ['Private boligejere', 'Totalrenovering, ombygning og tilbygning, hvor flere fag skal spille sammen i dit hjem.', ['Totalrenovering og ombygning', 'Tilbygning, tag og køkken', 'Fag-, hoved- eller totalentreprise'], '/total-entrepriser-renoveringer/', 'Totalentreprise til private'],
+          ['Erhverv', 'Ombygning og vedligehold af kontorer, butikker og ejendomme, planlagt efter jeres drift.', ['Kontorer, butikker og udlejning', 'Fag-, hoved- eller totalentreprise', 'I etaper eller uden for åbningstid'], '/erhverv/', 'Tømrer til erhverv'],
+          ['Det offentlige', 'Renovering af skoler, institutioner og kommunale bygninger, der skal kunne bruges imens.', ['Tag, lofter, gulve og ombygning', 'Fag-, hoved- eller totalentreprise', 'Etaper tilpasset hverdagen'], '/offentlig/', 'Tømrer til det offentlige']
         ].each do |title, text, points, href, label| %>
           <article class="flex flex-col items-start" data-reveal>
             <h3 class="font-display text-[1.85rem] leading-tight"><%= title %></h3>
@@ -119,18 +120,5 @@
     </div>
   </section>
 
-  <section id="kontakt" aria-labelledby="home-contact-title" class="home-contact">
-    <div class="wrap home-contact__inner">
-      <div class="home-contact__copy">
-        <p class="eyebrow mb-5">En første samtale</p>
-        <h2 id="home-contact-title" class="section-title">Hvad er næste skridt for <em>dit projekt?</em></h2>
-        <p class="prose-copy">Fortæl os, hvad du gerne vil ændre, og hvor ejendommen ligger. Så tager vi en snak om mulighederne. Du behøver ikke have tegninger klar.</p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href="/kontakt-os/#kontaktformular" class="button button-dark">Skriv til os <i data-lucide="arrow-up-right"></i></a>
-          <a href="tel:+4593938735" class="text-link !m-0">Ring på 93 93 87 35</a>
-        </div>
-      </div>
-      <img class="home-contact__image" src="/images/renovering.webp" alt="En tømrer fra Grønneled skærer en plade til med en dyksav" loading="lazy" width="1600" height="1200">
-    </div>
-  </section>
+  <%= erb :contact_cta, locals: { photo: true } %>
 </main>

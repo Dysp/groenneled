@@ -1,5 +1,6 @@
 <section id="fra-tegning-til-hus" class="build-story bg-forest text-white" aria-labelledby="build-story-title" data-build-story>
   <div class="wrap build-story__stage">
+    <%= erb :breadcrumb, locals: { classes: 'build-story__crumbs' } %>
     <div class="build-story__copy">
       <p class="eyebrow">Fra streg til hus</p>
       <h2 id="build-story-title" class="section-title">Tegningen bliver <em>til virkelighed.</em></h2>
@@ -11,7 +12,7 @@
       </ol>
       <div class="build-story__progress" aria-hidden="true"></div>
     </div>
-    <figure>
+    <div>
       <div class="build-story__media">
         <video controls muted playsinline preload="none" width="1280" height="720" poster="/images/fra-tegning-til-hus.webp" aria-label="Et træhus under opførelse, set fra luften: fra plan og skelet til tag og facade">
           <source src="/videos/fra-tegning-til-hus.mp4" type="video/mp4">
@@ -40,7 +41,6 @@
           </g>
         </svg>
       </div>
-      <figcaption>Stemningsvideo fra en byggeplads. Den viser ikke et Grønneled-projekt, og plantegningen er en illustration.</figcaption>
-    </figure>
+    </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 <main id="main-content">
   <section id="om-os" class="bg-forest text-white">
-    <div class="grid lg:grid-cols-2">
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center">
       <div class="service-hero__copy">
         <nav aria-label="Brødkrumme" class="mb-12 text-[12px] text-white/65"><a href="/" class="hover:underline">Forside</a><span class="mx-3" aria-hidden="true">/</span><span aria-current="page">Om os</span></nav>
         <h1 class="section-title max-w-[600px]"><span class="eyebrow mb-6">Om Grønneled</span> Tømrere med blik for <em>helheden.</em></h1>
@@ -8,11 +8,7 @@
         <p class="mt-4 max-w-[560px] text-[16px] leading-[1.9] text-white/75">Som håndværkere er vi gæster i dit hjem. Derfor taler vi også om, hvordan du bruger huset, mens vi bygger, og hvornår vi har brug for adgang til de enkelte rum.</p>
         <a href="/kontakt-os/#kontaktformular" class="button button-light mt-9">Tal med os <i data-lucide="arrow-up-right"></i></a>
       </div>
-      <div class="project-feature__image">
-        <div class="project-feature__frame project-feature__frame--right">
-          <img src="/images/renovering.webp" fetchpriority="high" alt="En tømrer fra Grønneled skærer en plade til med en dyksav">
-        </div>
-      </div>
+      <img class="h-auto w-full" src="/images/omos_ai.webp" fetchpriority="high" width="1672" height="941" alt="Illustration af et hold tømrere foran et hus under opførelse">
     </div>
   </section>
 
@@ -21,14 +17,49 @@
   <section id="faq" class="wrap section-space faq-section">
     <div><p class="eyebrow mb-5">Ofte stillede spørgsmål</p><h2 class="section-title">Før vi <em>går i gang.</em></h2></div>
     <div class="faq-list ruled-list">
-      <details><summary>Hvad er en totalentreprise?</summary><p>Vi står for projektering og udførelse under én samlet aftale. Du har én kontaktperson, mens vi koordinerer rådgivere og håndværkere, herunder el og VVS.</p></details>
-      <details><summary>Hvornår giver totalentreprise mening?</summary><p>Ved en større renovering, ombygning eller tilbygning afhænger mange fag af hinanden. Totalentreprise er relevant, når du ønsker én virksomhed til at planlægge og lede hele arbejdet.</p></details>
-      <details><summary>Hvordan aftaler vi pris og tidsplan?</summary><p>Vi gennemgår opgavens omfang, materialer, pris og tidsplan med dig. For private tager vi udgangspunkt i AB Forbruger som fælles grundlag for aftalen.</p></details>
-      <details><summary>Arbejder I også for virksomheder og det offentlige?</summary><p>Ja. Vi udfører både totalentrepriser og fagentrepriser for virksomheder og offentlige bygherrer. Aftalen indgås efter AB 18 eller ABT 18, og arbejdet kan planlægges i etaper, mens bygningen er i brug.</p></details>
-      <details><summary>Hvor udfører I tømrerarbejde?</summary><p>Vi udfører tømrer- og snedkerarbejde i Østsjælland og Nordsjælland, herunder Hørsholm, Gladsaxe, Bagsværd, Helsingør, Gentofte, Lyngby-Taarbæk, Rudersdal, Allerød, Fredensborg, Hillerød, Gribskov, Halsnæs, Frederikssund, Furesø, Egedal, Ballerup, Herlev, København, Frederiksberg, Roskilde, Greve, Solrød og Køge.</p></details>
-      <details><summary>Skal jeg have tegninger klar?</summary><p>Nej. Du kan kontakte os, mens du stadig undersøger mulighederne. Del gerne de mål, billeder, tegninger eller budgetovervejelser, du allerede har.</p></details>
+      <% [
+        ['Hvad er forskellen på fag-, hoved- og totalentreprise?', [
+          'Forskellen er, hvor stor en del af byggeriet vi har ansvaret for. I en fagentreprise udfører vi tømrerarbejdet, mens du eller din rådgiver styrer de øvrige fag.',
+          'I en hovedentreprise står vi for hele udførelsen og koordinerer de andre håndværkere efter et projekt, som du eller din rådgiver har fået tegnet. I en totalentreprise står vi også for projekteringen.'
+        ]],
+        ['Hvad er en totalentreprise?', [
+          'Vi står for projektering og udførelse under én samlet aftale. Du har én kontaktperson, mens vi koordinerer rådgivere og håndværkere, fra ingeniør til elektriker og VVS-installatør.',
+          'Inden projektet lægges fast, afklarer vi også, hvem der står for tegninger og ansøgning om byggetilladelse.'
+        ]],
+        ['Hvornår giver totalentreprise mening?', [
+          'Ved en større renovering, ombygning eller tilbygning afhænger mange fag af hinanden. Et nyt køkkenalrum kan for eksempel kræve, at en bærende væg erstattes, at vand og afløb flyttes, og at gulvene bringes til at mødes.',
+          'Totalentreprise er relevant, når du ønsker én virksomhed til at planlægge og lede hele arbejdet. Har du allerede et færdigt projekt, kan en hoved- eller fagentreprise være nok.'
+        ]],
+        ['Hvordan aftaler vi pris og tidsplan?', [
+          'Vi starter med en snak om dine ønsker og dit budget. Derefter gennemgår vi opgavens omfang, materialer, pris og tidsplan med dig, inden arbejdet går i gang.',
+          'For private tager vi udgangspunkt i AB Forbruger som fælles grundlag for aftalen. Undervejs holder vi dig opdateret, så du ved, hvad nye beslutninger betyder for tid og økonomi.'
+        ]],
+        ['Kan vi blive boende, mens I arbejder?', [
+          'Ofte, ja. Før vi går i gang, gennemgår vi, hvornår køkken og bad er ude af brug, og hvornår vi har brug for adgang til de enkelte rum.',
+          'Arbejdet kan ofte deles op i etaper, så du stadig har adgang til de rum, du har brug for.'
+        ]],
+        ['Arbejder I også for virksomheder og det offentlige?', [
+          'Ja. Vi udfører fag-, hoved- og totalentrepriser for virksomheder og offentlige bygherrer. Aftalen indgås efter AB 18 eller ABT 18.',
+          'Vi aftaler adgangsveje, afspærring og støjende arbejde på forhånd, og arbejdet kan planlægges i etaper eller uden for åbningstid, mens bygningen er i brug.'
+        ]],
+        ['Hvor udfører I tømrerarbejde?', [
+          'Vi udfører tømrer- og snedkerarbejde i Østsjælland og Nordsjælland, herunder Hørsholm, Gladsaxe, Bagsværd, Helsingør, Gentofte, Lyngby-Taarbæk, Rudersdal, Allerød, Fredensborg, Hillerød, Gribskov, Halsnæs, Frederikssund, Furesø, Egedal, Ballerup, Herlev, København, Frederiksberg, Roskilde, Greve, Solrød og Køge.',
+          'Ligger ejendommen lige uden for området, så ring og hør, om vi kan hjælpe.'
+        ]],
+        ['Skal jeg have tegninger klar?', [
+          'Nej. Du kan kontakte os, mens du stadig undersøger mulighederne. Del gerne de mål, billeder, tegninger eller budgetovervejelser, du allerede har.',
+          'En plantegning gør den første samtale mere konkret, men det vigtigste er, at du kan fortælle, hvad der skal fungere bedre i hverdagen.'
+        ]]
+      ].each do |question, paragraphs| %>
+        <details>
+          <summary><%= question %></summary>
+          <div class="faq-answer">
+            <% paragraphs.each do |paragraph| %><p><%= paragraph %></p><% end %>
+          </div>
+        </details>
+      <% end %>
     </div>
   </section>
 
-  <%= erb :contact_cta %>
+  <%= erb :contact_cta, locals: { photo: false } %>
 </main>
